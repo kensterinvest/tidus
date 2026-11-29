@@ -162,10 +162,10 @@ See [docs/quickstart.md](docs/quickstart.md) for the full guide including `/api/
 | OpenAI GPT | GPT-5.5, GPT-5.5 Pro, o3, o4-mini, gpt-4.1, gpt-4.1-mini, gpt-4.1-nano, gpt-4o, gpt-4o-mini, gpt-oss-120b | 1–3 | ✅ Live |
 | OpenAI Codex | gpt-5.1-codex-max, gpt-5-codex, codex-mini-latest | 1–3 | ✅ Live |
 | Anthropic Claude | Fable 5.2, Opus 4.8, Fable 5, Opus 4.7, Opus 4.6, Sonnet 4.6, Haiku 4.5 | 1–3 | ✅ Live |
-| Google Gemini | 4 Argon, 3.6 Flash, 3.5 Flash, 3.1 Pro, 3.1 Flash, 2.5 Pro, 2.5 Flash, 2.0 Flash | 1–3 | ✅ Live |
+| Google Gemini | 4 Neon, 4 Carbon, 4 Argon, 3.6 Flash, 3.5 Flash, 3.1 Pro, 3.1 Flash, 2.5 Pro, 2.5 Flash, 2.0 Flash | 1–3 | ✅ Live |
 | Mistral | Large 4, Medium 3.5, Large 3, Medium, Small, Nemo, Codestral, Devstral, Devstral Small | 2–3 | ✅ Live |
 | DeepSeek | V4 Pro, V4 Flash, R1, V3, V4 | 1–3 | ✅ Live |
-| xAI | Grok 4.3, Grok 4, Grok 3, Grok 3 Fast | 1 | ✅ Live |
+| xAI | Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok 4, Grok 3, Grok 3 Fast | 1–2 | ✅ Live |
 | Kimi | K2.6, K2.5 | 2 | ✅ Live |
 | Local (Ollama) | Llama 4 Maverick, Llama 4 Scout, Mistral Small, Phi-4, Gemma 3, DeepSeek Coder V2, Qwen 2.5, Qwen 2.5 Coder, Falcon 11B | 4 | ✅ Live |
 | Cohere | Command R, Command R+ | 2–3 | 🔧 In progress |

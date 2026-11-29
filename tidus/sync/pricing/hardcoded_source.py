@@ -10,9 +10,11 @@ from datetime import UTC, date, datetime
 
 from tidus.sync.pricing.base import PriceQuote, PricingSource
 
-# Prices verified: 2026-11-22. Updated by host's sync_pricing.py script.
+# Prices verified: 2026-11-29. Updated by host's sync_pricing.py script.
 # Source: official vendor pricing pages (direct API prices, not OpenRouter).
 # All prices in $/1K tokens. $/1M = value * 1000.
+# Note: gemini-4-argon and gemini-4-carbon Nov-30 promos expire tomorrow; prices held
+# at promo rate. Next sync (Wed 2026-12-02) should confirm post-promo rates from Google.
 _KNOWN_PRICES: dict[str, dict[str, float]] = {
     # ── OpenAI ───────────────────────────────────────────────────────────────
     "o3":                        {"input": 0.002,     "output": 0.008},    # $2/$8 per 1M (updated Apr-17)
@@ -115,7 +117,7 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "qwen3.7-max":               {"input": 0.00125,   "output": 0.00375},  # $1.25/$3.75 per 1M
 }
 
-_EFFECTIVE_DATE = date(2026, 11, 22)
+_EFFECTIVE_DATE = date(2026, 11, 29)
 _CONFIDENCE = 0.7
 
 
