@@ -147,10 +147,10 @@ Response:
 
 See [docs/quickstart.md](docs/quickstart.md) for the full guide including `/api/v1/complete` (route + execute).
 
-## Supported Models — 250+ models across 16 vendors
+## Supported Models — 250+ models across 17 vendors
 
 **Catalog composition:**
-- **84 hand-curated, vendor-verified** entries — the routing-critical baseline, prices manually confirmed against official vendor pricing pages.
+- **85 hand-curated, vendor-verified** entries — the routing-critical baseline, prices manually confirmed against official vendor pricing pages.
 - **170+ auto-promoted** entries — newly discovered models from OpenRouter that pass the rule-based filters (known vendor, both prices > 0, not a pre-GA variant) plus the AI verification gate (Claude confirms the model exists and the price is plausible) before entering the routing catalog. Each sync re-confirms every entry against the live OpenRouter catalog, so the auto-promoted set self-prunes when vendors retire a model. Auto-promoted entries are conservative (tier-3, capabilities derived from metadata) — they become selectable for simple/moderate tasks; high-tier routing is reserved for hand-curated entries.
 
 **Synced twice weekly** (Sun + Wed 02:00 UTC) via a systemd timer on the production VPS (`tidus-sync.timer`; the GitHub Actions workflow is retained as a `workflow_dispatch` emergency fallback). Live OpenRouter feed + hardcoded baseline + AI verification, all merged through MAD-based consensus before a new revision activates. Each issue is delivered by email and/or Telegram. See [docs/pricing-sync.md](docs/pricing-sync.md) for the pipeline.
@@ -173,6 +173,7 @@ See [docs/quickstart.md](docs/quickstart.md) for the full guide including `/api/
 | Qwen / Alibaba | Qwen3.7 Max, Qwen Max, Qwen Plus, Qwen Flash | 1–3 | 🔧 In progress |
 | Perplexity | Sonar Pro, Sonar | 1–3 | 🔧 In progress |
 | Together AI | Llama 4 Maverick | 3 | 🔧 In progress |
+| MiniMax | M4 | 2 | 🔧 In progress |
 | Zhipu / GLM | GLM-5.2, GLM-5.1, GLM-5, GLM-4.7 (catalog-visible, OpenRouter-served, routing dark) | 3 | 🌙 Dark |
 
 ## Free and Open Source — for Every Organisation

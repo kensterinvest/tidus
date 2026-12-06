@@ -1887,10 +1887,10 @@ models:
   released_at: '2026-10-06'
 - model_id: gemini-4-argon
   vendor: google
-  tier: 2
+  tier: 1
   max_context: 2000000
-  input_price: 0.002
-  output_price: 0.01
+  input_price: 0.004
+  output_price: 0.02
   tokenizer: google
   latency_p50_ms: 2000
   capabilities:
@@ -1908,7 +1908,7 @@ models:
   fallbacks:
   - gemini-3.1-pro
   - gemini-3.5-flash
-  last_price_check: '2026-11-15'
+  last_price_check: '2026-12-06'
   last_health_check: null
   released_at: '2026-10-15'
 - model_id: gemini-3.6-flash
@@ -1990,10 +1990,10 @@ models:
   last_health_check: null
 - model_id: gemini-4-carbon
   vendor: google
-  tier: 2
+  tier: 1
   max_context: 2000000
-  input_price: 0.002
-  output_price: 0.01
+  input_price: 0.004
+  output_price: 0.02
   tokenizer: google
   latency_p50_ms: 2000
   capabilities:
@@ -2012,7 +2012,7 @@ models:
   - gemini-4-argon
   - gemini-3.1-pro
   released_at: '2026-10-15'
-  last_price_check: '2026-11-22'
+  last_price_check: '2026-12-06'
   last_health_check: null
 - model_id: gemini-4-neon
   vendor: google
@@ -2039,4 +2039,35 @@ models:
   - gemini-4-argon
   released_at: '2026-11-18'
   last_price_check: '2026-11-22'
+  last_health_check: null
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2026-12-06 weekly sync — new vendor: MiniMax. Promo-rate expiry confirmed for
+# gemini-4-argon and gemini-4-carbon (both tier upgraded 2→1 at $4/$20 per 1M).
+# ─────────────────────────────────────────────────────────────────────────────
+- model_id: minimax-m4
+  vendor: minimax
+  tier: 2
+  max_context: 1000000
+  input_price: 0.0008
+  output_price: 0.0031
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 1600
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - multimodal
+  - long_context
+  - agents
+  min_complexity: moderate
+  max_complexity: complex
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - kimi-k2.6
+  - deepseek-v4
+  released_at: '2026-12-03'
+  last_price_check: '2026-12-06'
   last_health_check: null

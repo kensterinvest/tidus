@@ -10,11 +10,9 @@ from datetime import UTC, date, datetime
 
 from tidus.sync.pricing.base import PriceQuote, PricingSource
 
-# Prices verified: 2026-11-29. Updated by host's sync_pricing.py script.
+# Prices verified: 2026-12-06. Updated by host's sync_pricing.py script.
 # Source: official vendor pricing pages (direct API prices, not OpenRouter).
 # All prices in $/1K tokens. $/1M = value * 1000.
-# Note: gemini-4-argon and gemini-4-carbon Nov-30 promos expire tomorrow; prices held
-# at promo rate. Next sync (Wed 2026-12-02) should confirm post-promo rates from Google.
 _KNOWN_PRICES: dict[str, dict[str, float]] = {
     # ── OpenAI ───────────────────────────────────────────────────────────────
     "o3":                        {"input": 0.002,     "output": 0.008},    # $2/$8 per 1M (updated Apr-17)
@@ -44,8 +42,8 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "claude-haiku-5-5":          {"input": 0.0001,    "output": 0.0005},   # $0.10/$0.50 per 1M (new Oct-11)
 
     # ── Google ────────────────────────────────────────────────────────────────
-    "gemini-4-argon":            {"input": 0.002,     "output": 0.01},     # $2/$10 per 1M (new Oct-15, promo rate through Nov-30)
-    "gemini-4-carbon":           {"input": 0.002,     "output": 0.01},     # $2/$10 per 1M (promo until Nov-30-2026, then $4/$20; released ~Oct-2026)
+    "gemini-4-argon":            {"input": 0.004,     "output": 0.02},     # $4/$20 per 1M (promo $2/$10 ended Nov-30-2026)
+    "gemini-4-carbon":           {"input": 0.004,     "output": 0.02},     # $4/$20 per 1M (promo $2/$10 ended Nov-30-2026)
     "gemini-4-neon":             {"input": 0.003,     "output": 0.015},    # $3/$15 per 1M (released Nov-18-2026)
     "gemini-3.6-flash":          {"input": 0.00075,   "output": 0.00375},  # $0.75/$3.75 per 1M (promo through Dec-2026; standard $1.50/$7.50 from Jan-2027)
     "gemini-3.1-pro":            {"input": 0.002,     "output": 0.012},    # $2/$12 per 1M
@@ -100,6 +98,9 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     # ── Together AI (hosted inference) ───────────────────────────────────────
     "together-llama4-maverick":  {"input": 0.00027,   "output": 0.00085},  # $0.27/$0.85 per 1M
 
+    # ── MiniMax ──────────────────────────────────────────────────────────────
+    "minimax-m4":                {"input": 0.0008,    "output": 0.0031},   # $0.80/$3.10 per 1M (new Dec-03-2026, 1M ctx, multimodal)
+
     # ── 2026-06-27 flagship refresh ──────────────────────────────────────────
     # Current top-tier models. Prices cross-checked vs live OpenRouter +
     # official vendor pages 2026-06-27. $/1K (= $/1M ÷ 1000).
@@ -117,7 +118,7 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "qwen3.7-max":               {"input": 0.00125,   "output": 0.00375},  # $1.25/$3.75 per 1M
 }
 
-_EFFECTIVE_DATE = date(2026, 11, 29)
+_EFFECTIVE_DATE = date(2026, 12, 6)
 _CONFIDENCE = 0.7
 
 
