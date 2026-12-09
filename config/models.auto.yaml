@@ -30,7 +30,7 @@ models:
   fallbacks: []
   route_id: amazon/ergo-1.0
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -58,7 +58,7 @@ models:
   fallbacks: []
   route_id: amazon/nova-2-lite-v1
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -86,7 +86,7 @@ models:
   fallbacks: []
   route_id: amazon/nova-lite-v1
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -112,35 +112,7 @@ models:
   fallbacks: []
   route_id: amazon/nova-micro-v1
   route_source: null
-  last_price_check: '2026-12-06'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: nova-premier-v1
-  display_name: '[auto-promoted] Amazon: Nova Premier 1.0'
-  vendor: amazon
-  tier: 3
-  max_context: 1000000
-  input_price: 0.0025
-  output_price: 0.0125
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: amazon/nova-premier-v1
-  route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -168,7 +140,7 @@ models:
   fallbacks: []
   route_id: amazon/nova-pro-v1
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -196,7 +168,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -224,7 +196,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -252,7 +224,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -280,7 +252,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -308,7 +280,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -336,7 +308,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -364,7 +336,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -392,7 +364,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -420,7 +392,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -448,7 +420,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -476,7 +448,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -503,7 +475,7 @@ models:
   fallbacks: []
   route_id: baidu/ernie-light-dt-1.0-intl
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -530,7 +502,7 @@ models:
   fallbacks: []
   route_id: bytedance/ui-tars-1.5-7b
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -558,7 +530,7 @@ models:
   fallbacks: []
   route_id: bytedance-seed/seed-2-1-turbo
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -586,7 +558,7 @@ models:
   fallbacks: []
   route_id: bytedance-seed/seed-2.0-lite
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -614,7 +586,7 @@ models:
   fallbacks: []
   route_id: bytedance-seed/seed-2.0-mini
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -641,7 +613,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -668,7 +640,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -694,7 +666,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -720,7 +692,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -746,7 +718,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -772,7 +744,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -798,7 +770,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -824,7 +796,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -850,7 +822,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -860,8 +832,8 @@ models:
   vendor: deepseek
   tier: 3
   max_context: 163840
-  input_price: 0.00025899999999999995
-  output_price: 0.0007999999999999999
+  input_price: 0.00028000000000000003
+  output_price: 0.00042
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -876,7 +848,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -902,7 +874,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -912,8 +884,8 @@ models:
   vendor: deepseek
   tier: 3
   max_context: 1048576
-  input_price: 5.9999999999999995e-05
-  output_price: 0.00017999999999999998
+  input_price: 4.58e-05
+  output_price: 0.00027
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -929,7 +901,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -957,7 +929,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -967,7 +939,7 @@ models:
   vendor: deepseek
   tier: 3
   max_context: 1048576
-  input_price: 0.0001307
+  input_price: 0.0003
   output_price: 0.0044
   cache_read_price: 0.0
   cache_write_price: 0.0
@@ -984,7 +956,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -994,7 +966,7 @@ models:
   vendor: deepseek
   tier: 3
   max_context: 1048576
-  input_price: 5.03e-05
+  input_price: 0.00011999999999999999
   output_price: 0.00047999999999999996
   cache_read_price: 0.0
   cache_write_price: 0.0
@@ -1012,7 +984,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1040,7 +1012,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1067,7 +1039,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1095,7 +1067,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1122,7 +1094,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1149,7 +1121,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1177,7 +1149,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1205,7 +1177,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1233,7 +1205,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1261,7 +1233,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1289,7 +1261,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1317,7 +1289,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1344,7 +1316,34 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
+  last_health_check: null
+  released_at: null
+  retired_at: null
+  retirement_reason: null
+- model_id: gemini-nano-banana-3
+  display_name: '[auto-promoted] Google: Nano Banana 3'
+  vendor: google
+  tier: 3
+  max_context: 131072
+  input_price: 0.0015
+  output_price: 0.007500000000000001
+  cache_read_price: 0.0
+  cache_write_price: 0.0
+  tokenizer: google
+  latency_p50_ms: 1500
+  capabilities:
+  - chat
+  - multimodal
+  min_complexity: simple
+  max_complexity: moderate
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks: []
+  route_id: null
+  route_source: null
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1371,7 +1370,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1398,7 +1397,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1424,7 +1423,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1451,7 +1450,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1462,7 +1461,7 @@ models:
   tier: 3
   max_context: 131072
   input_price: 8.0e-05
-  output_price: 0.00045
+  output_price: 0.00016
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: google
@@ -1478,7 +1477,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1488,8 +1487,8 @@ models:
   vendor: google
   tier: 3
   max_context: 131072
-  input_price: 4.9999999999999996e-05
-  output_price: 9.999999999999999e-05
+  input_price: 4.0e-05
+  output_price: 4.9999999999999996e-05
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: google
@@ -1505,7 +1504,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1515,8 +1514,8 @@ models:
   vendor: google
   tier: 3
   max_context: 262144
-  input_price: 6.75e-05
-  output_price: 0.000225
+  input_price: 7.65e-05
+  output_price: 0.00022950000000000002
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: google
@@ -1533,7 +1532,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1561,7 +1560,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1587,7 +1586,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1613,7 +1612,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1639,7 +1638,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1665,7 +1664,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1693,7 +1692,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1721,7 +1720,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1748,7 +1747,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1776,7 +1775,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1803,7 +1802,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1831,7 +1830,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1859,7 +1858,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1887,7 +1886,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1915,7 +1914,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1943,7 +1942,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1971,7 +1970,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -1999,7 +1998,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2025,7 +2024,7 @@ models:
   fallbacks: []
   route_id: minimax/minimax-m2.5
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2051,7 +2050,7 @@ models:
   fallbacks: []
   route_id: minimax/minimax-m2.7
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2079,7 +2078,7 @@ models:
   fallbacks: []
   route_id: minimax/minimax-m3
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2107,35 +2106,7 @@ models:
   fallbacks: []
   route_id: minimax/minimax-m3.1-flash
   route_source: null
-  last_price_check: '2026-12-06'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: minimax-m4
-  display_name: '[auto-promoted] MiniMax: MiniMax M4'
-  vendor: minimax
-  tier: 3
-  max_context: 1000000
-  input_price: 0.0007999999999999999
-  output_price: 0.0031
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: minimax/minimax-m4
-  route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2162,7 +2133,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2190,7 +2161,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2217,7 +2188,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2245,7 +2216,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2273,7 +2244,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2301,7 +2272,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2327,7 +2298,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2355,7 +2326,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2382,7 +2353,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2391,7 +2362,7 @@ models:
   display_name: '[auto-promoted] Mistral: Mistral Small 3.2 24B'
   vendor: mistral
   tier: 3
-  max_context: 256000
+  max_context: 131072
   input_price: 7.5e-05
   output_price: 0.00019999999999999998
   cache_read_price: 0.0
@@ -2401,7 +2372,6 @@ models:
   capabilities:
   - chat
   - multimodal
-  - long_context
   min_complexity: simple
   max_complexity: moderate
   is_local: false
@@ -2410,7 +2380,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2437,7 +2407,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2464,7 +2434,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2492,7 +2462,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2520,7 +2490,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2548,7 +2518,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2575,7 +2545,7 @@ models:
   fallbacks: []
   route_id: nvidia/nemotron-3-nano-30b-a3b
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2602,7 +2572,7 @@ models:
   fallbacks: []
   route_id: nvidia/nemotron-3-super-120b-a12b
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2612,8 +2582,8 @@ models:
   vendor: nvidia
   tier: 3
   max_context: 262144
-  input_price: 0.0005
-  output_price: 0.00215
+  input_price: 0.0006
+  output_price: 0.0024
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -2629,7 +2599,7 @@ models:
   fallbacks: []
   route_id: nvidia/nemotron-3-ultra-550b-a55b
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2638,7 +2608,7 @@ models:
   display_name: '[auto-promoted] NVIDIA: Nemotron 3.5 Lightning'
   vendor: nvidia
   tier: 3
-  max_context: 262144
+  max_context: 1048576
   input_price: 5.9999999999999995e-05
   output_price: 0.00016
   cache_read_price: 0.0
@@ -2656,7 +2626,7 @@ models:
   fallbacks: []
   route_id: nvidia/nemotron-3.5-lightning
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2684,7 +2654,7 @@ models:
   fallbacks: []
   route_id: nvidia/nemotron-3.5-super-vl
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2711,7 +2681,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2738,7 +2708,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2765,7 +2735,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2792,7 +2762,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2820,7 +2790,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2848,7 +2818,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2876,7 +2846,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2904,7 +2874,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2932,7 +2902,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2960,7 +2930,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -2988,7 +2958,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3016,7 +2986,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3044,7 +3014,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3071,7 +3041,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3099,7 +3069,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3127,7 +3097,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3155,7 +3125,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3183,7 +3153,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3211,7 +3181,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3239,7 +3209,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3267,7 +3237,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3295,7 +3265,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3323,7 +3293,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3351,7 +3321,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3379,7 +3349,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3389,8 +3359,8 @@ models:
   vendor: openai
   tier: 3
   max_context: 1050000
-  input_price: 0.005
-  output_price: 0.030000000000000002
+  input_price: 0.0055
+  output_price: 0.033
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_o200k
@@ -3407,7 +3377,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3435,7 +3405,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3463,7 +3433,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3491,7 +3461,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3519,7 +3489,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3547,7 +3517,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3575,7 +3545,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3603,7 +3573,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3631,7 +3601,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3659,7 +3629,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3687,7 +3657,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3715,7 +3685,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3743,7 +3713,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3771,7 +3741,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3799,7 +3769,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3827,7 +3797,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3855,7 +3825,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3883,7 +3853,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3910,7 +3880,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3937,7 +3907,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3965,7 +3935,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -3991,7 +3961,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4017,7 +3987,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4045,7 +4015,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4071,7 +4041,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4097,7 +4067,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4124,7 +4094,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4150,7 +4120,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4177,7 +4147,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4203,7 +4173,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4230,7 +4200,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4256,7 +4226,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4283,7 +4253,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4293,8 +4263,8 @@ models:
   vendor: qwen
   tier: 3
   max_context: 262144
-  input_price: 7.000000000000001e-05
-  output_price: 0.00028000000000000003
+  input_price: 0.00015
+  output_price: 0.0006
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -4310,7 +4280,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4337,7 +4307,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4364,7 +4334,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4391,7 +4361,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4419,7 +4389,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4447,7 +4417,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4475,7 +4445,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4503,7 +4473,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4531,7 +4501,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4559,7 +4529,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4587,7 +4557,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4597,8 +4567,8 @@ models:
   vendor: qwen
   tier: 3
   max_context: 262144
-  input_price: 8.3e-05
-  output_price: 0.00012200000000000001
+  input_price: 8.499999999999999e-05
+  output_price: 0.000125
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -4615,7 +4585,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4643,7 +4613,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4671,7 +4641,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4699,7 +4669,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4709,8 +4679,8 @@ models:
   vendor: qwen
   tier: 3
   max_context: 262144
-  input_price: 0.00025
-  output_price: 0.002
+  input_price: 0.00024900000000000004
+  output_price: 0.00243
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -4727,7 +4697,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4737,8 +4707,8 @@ models:
   vendor: qwen
   tier: 3
   max_context: 262144
-  input_price: 0.000116
-  output_price: 0.000867
+  input_price: 9.999999999999999e-05
+  output_price: 0.0009
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -4755,7 +4725,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4783,7 +4753,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4811,7 +4781,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4839,7 +4809,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4849,8 +4819,8 @@ models:
   vendor: qwen
   tier: 3
   max_context: 1000000
-  input_price: 0.00032
-  output_price: 0.00128
+  input_price: 0.0002208
+  output_price: 0.0008808
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -4867,7 +4837,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4894,7 +4864,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4922,7 +4892,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4932,8 +4902,8 @@ models:
   vendor: qwen
   tier: 3
   max_context: 1000000
-  input_price: 0.00015
-  output_price: 0.00047
+  input_price: 0.00011300000000000001
+  output_price: 0.000382
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -4950,7 +4920,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -4978,7 +4948,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5006,7 +4976,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5034,7 +5004,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5062,7 +5032,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5090,7 +5060,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5116,7 +5086,7 @@ models:
   fallbacks: []
   route_id: tencent/hy-mt2-1.8b
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5142,7 +5112,7 @@ models:
   fallbacks: []
   route_id: tencent/hy-mt2-30b-a3b
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5168,7 +5138,7 @@ models:
   fallbacks: []
   route_id: tencent/hy-mt2-7b
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5195,7 +5165,7 @@ models:
   fallbacks: []
   route_id: tencent/hy3
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5223,7 +5193,7 @@ models:
   fallbacks: []
   route_id: tencent/hy4
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5251,7 +5221,7 @@ models:
   fallbacks: []
   route_id: tencent/hy4-flash
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5279,7 +5249,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5307,7 +5277,7 @@ models:
   fallbacks: []
   route_id: null
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5333,7 +5303,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-4.5
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5359,7 +5329,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-4.5-air
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5386,7 +5356,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-4.5v
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5413,7 +5383,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-4.6
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5440,7 +5410,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-4.6v
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5467,7 +5437,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-4.7
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5493,7 +5463,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-4.7-flash
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5520,7 +5490,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5547,7 +5517,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5-turbo
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5574,7 +5544,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5.1
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5601,7 +5571,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5.2
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5628,7 +5598,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5.3
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5638,8 +5608,8 @@ models:
   vendor: zhipu
   tier: 3
   max_context: 1048576
-  input_price: 0.00015
-  output_price: 0.0005
+  input_price: 0.000105
+  output_price: 0.00033999999999999997
   cache_read_price: 0.0
   cache_write_price: 0.0
   tokenizer: tiktoken_cl100k
@@ -5656,7 +5626,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5.3-flash
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5684,7 +5654,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5.3-flashx
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5712,7 +5682,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5.3-flashx-legal
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5739,7 +5709,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5.3-prime
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5767,7 +5737,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5.4
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
@@ -5795,7 +5765,7 @@ models:
   fallbacks: []
   route_id: z-ai/glm-5v-turbo
   route_source: null
-  last_price_check: '2026-12-06'
+  last_price_check: '2026-12-09'
   last_health_check: null
   released_at: null
   retired_at: null
