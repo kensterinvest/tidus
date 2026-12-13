@@ -722,6 +722,29 @@ models:
   - llama4-maverick-ollama
   last_price_check: '2026-04-17'
   last_health_check: null
+- model_id: deepseek-v4-1-flash
+  vendor: deepseek
+  tier: 3
+  max_context: 1000000
+  input_price: 0.00015
+  output_price: 0.0006
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 500
+  capabilities:
+  - chat
+  - code
+  - extraction
+  min_complexity: trivial
+  max_complexity: moderate
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - deepseek-v3
+  - gpt-4o-mini
+  released_at: '2026-09-10'
+  last_price_check: '2026-12-13'
+  last_health_check: null
 - model_id: grok-4
   vendor: xai
   tier: 2
@@ -1885,6 +1908,30 @@ models:
   last_price_check: '2026-11-15'
   last_health_check: null
   released_at: '2026-10-06'
+- model_id: gemini-3.8-flash
+  vendor: google
+  tier: 3
+  max_context: 1048000
+  input_price: 0.00075
+  output_price: 0.00375
+  tokenizer: google
+  latency_p50_ms: 600
+  capabilities:
+  - chat
+  - code
+  - extraction
+  - multimodal
+  min_complexity: trivial
+  max_complexity: moderate
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gemini-2.5-flash
+  - gemini-2.0-flash
+  released_at: '2026-09-02'
+  last_price_check: '2026-12-13'
+  last_health_check: null
 - model_id: gemini-4-argon
   vendor: google
   tier: 1
@@ -1987,6 +2034,29 @@ models:
   - grok-4.5
   released_at: '2026-09-21'
   last_price_check: '2026-11-22'
+  last_health_check: null
+- model_id: grok-build-0.1
+  vendor: xai
+  tier: 2
+  max_context: 256000
+  input_price: 0.001
+  output_price: 0.002
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 1200
+  capabilities:
+  - chat
+  - code
+  - agents
+  min_complexity: moderate
+  max_complexity: complex
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - grok-4.7
+  - grok-4.5
+  released_at: '2026-05-20'
+  last_price_check: '2026-12-13'
   last_health_check: null
 - model_id: gemini-4-carbon
   vendor: google

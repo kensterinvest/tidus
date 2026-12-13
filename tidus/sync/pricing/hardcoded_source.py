@@ -10,7 +10,7 @@ from datetime import UTC, date, datetime
 
 from tidus.sync.pricing.base import PriceQuote, PricingSource
 
-# Prices verified: 2026-12-06. Updated by host's sync_pricing.py script.
+# Prices verified: 2026-12-13. Updated by host's sync_pricing.py script.
 # Source: official vendor pricing pages (direct API prices, not OpenRouter).
 # All prices in $/1K tokens. $/1M = value * 1000.
 _KNOWN_PRICES: dict[str, dict[str, float]] = {
@@ -42,6 +42,7 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "claude-haiku-5-5":          {"input": 0.0001,    "output": 0.0005},   # $0.10/$0.50 per 1M (new Oct-11)
 
     # ── Google ────────────────────────────────────────────────────────────────
+    "gemini-3.8-flash":          {"input": 0.00075,   "output": 0.00375},  # $0.75/$3.75 per 1M (promo through Dec-31-2026; standard $1.50/$7.50 from Jan-2027)
     "gemini-4-argon":            {"input": 0.004,     "output": 0.02},     # $4/$20 per 1M (promo $2/$10 ended Nov-30-2026)
     "gemini-4-carbon":           {"input": 0.004,     "output": 0.02},     # $4/$20 per 1M (promo $2/$10 ended Nov-30-2026)
     "gemini-4-neon":             {"input": 0.003,     "output": 0.015},    # $3/$15 per 1M (released Nov-18-2026)
@@ -53,7 +54,7 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "gemini-2.0-flash":          {"input": 0.0001,    "output": 0.0004},   # $0.10/$0.40 per 1M
 
     # ── Mistral ───────────────────────────────────────────────────────────────
-    "mistral-large-4":           {"input": 0.00136,   "output": 0.00418},  # $1.36/$4.18 per 1M (new Oct-06)
+    "mistral-large-4":           {"input": 0.0007,    "output": 0.0021},   # $0.70/$2.10 per 1M (price cut Oct-29, GA)
     "mistral-large-3":           {"input": 0.0005,    "output": 0.0015},   # $0.50/$1.50 per 1M (675B Dec-25 price cut)
     "mistral-medium":            {"input": 0.0004,    "output": 0.002},    # $0.40/$2 per 1M
     "mistral-small":             {"input": 0.0001,    "output": 0.0003},   # $0.10/$0.30 per 1M
@@ -66,6 +67,7 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "deepseek-r1":               {"input": 0.0007,    "output": 0.0025},   # $0.70/$2.50 per 1M (updated Apr-17)
     "deepseek-v3":               {"input": 0.00032,   "output": 0.00089},  # $0.32/$0.89 per 1M (updated Apr-17)
     "deepseek-v4":               {"input": 0.0003,    "output": 0.0005},   # $0.30/$0.50 per 1M
+    "deepseek-v4-1-flash":       {"input": 0.00015,   "output": 0.0006},   # $0.15/$0.60 per 1M off-peak (released Sep-10-2026)
 
     # ── xAI ──────────────────────────────────────────────────────────────────
     "grok-4":                    {"input": 0.003,     "output": 0.015},    # $3/$15 per 1M (released Jul-2025)
@@ -74,6 +76,7 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "grok-4.7":                  {"input": 0.002,     "output": 0.006},    # $2/$6 per 1M (released Sep-21-2026, 500K ctx)
     "grok-3":                    {"input": 0.003,     "output": 0.015},    # $3/$15 per 1M
     "grok-3-fast":               {"input": 0.005,     "output": 0.025},    # $5/$25 per 1M
+    "grok-build-0.1":            {"input": 0.001,     "output": 0.002},    # $1/$2 per 1M (256K ctx, agentic coding, released May-20-2026)
 
     # ── Moonshot / Kimi ───────────────────────────────────────────────────────
     "kimi-k2.5":                 {"input": 0.0006,    "output": 0.0025},   # $0.60/$2.50 per 1M
@@ -118,7 +121,7 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "qwen3.7-max":               {"input": 0.00125,   "output": 0.00375},  # $1.25/$3.75 per 1M
 }
 
-_EFFECTIVE_DATE = date(2026, 12, 6)
+_EFFECTIVE_DATE = date(2026, 12, 13)
 _CONFIDENCE = 0.7
 
 
