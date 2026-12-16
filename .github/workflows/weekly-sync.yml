@@ -48,6 +48,21 @@ jobs:
           git config --global user.name  "tidus-bot[bot]"
           git config --global user.email "tidus-bot@users.noreply.github.com"
 
+      - name: Write subscriber list from secret (optional)
+        # config/subscribers.yaml is gitignored because this repo is public, so
+        # a fresh checkout has no subscriber list. To email subscribers from an
+        # emergency run, store the server copy's contents in the
+        # TIDUS_SUBSCRIBERS_YAML repository secret. Without it the magazine still
+        # builds, but no email is sent.
+        env:
+          TIDUS_SUBSCRIBERS_YAML: ${{ secrets.TIDUS_SUBSCRIBERS_YAML }}
+        run: |
+          if [ -n "$TIDUS_SUBSCRIBERS_YAML" ]; then
+            printf '%s\n' "$TIDUS_SUBSCRIBERS_YAML" > config/subscribers.yaml
+          else
+            echo "TIDUS_SUBSCRIBERS_YAML not set; no email subscribers for this run."
+          fi
+
       - name: Run pricing sync (price + snapshot + discovery + report + email + landing)
         env:
           TIDUS_CANARY_SAMPLE_SIZE: "0"
@@ -71,7 +86,7 @@ jobs:
           XAI_API_KEY:       ${{ secrets.XAI_API_KEY }}
         run: uv run python scripts/weekly_full_sync.py
 
-      - name: Commit updated DB + reports + auto-catalog + subscribers to main
+      - name: Commit updated DB + reports + auto-catalog to main
         run: |
           # discovered_models.json (under reports/) is the discovery state
           # sidecar — first-seen timestamps survive across cron runs.
@@ -79,16 +94,13 @@ jobs:
           # tidus/sync/auto_promote.py; it must be committed so ModelRegistry
           # picks it up on the NEXT run (and so a `git status` doesn't show
           # spurious diffs locally).
-          # config/subscribers.yaml is the live subscriber list — the VPS
-          # web service writes to it whenever someone subscribes via the
-          # landing page, and the sync wrapper carries those entries
-          # through `git reset --hard` by staging them back. Committing it
-          # here keeps both runners' subscriber views in sync.
-          git add tidus.db reports/ config/models.auto.yaml config/subscribers.yaml || true
+          # config/subscribers.yaml is never committed (gitignored; it holds
+          # email addresses and this repo is public).
+          git add tidus.db reports/ config/models.auto.yaml || true
           if ! git diff --cached --quiet; then
             DATE=$(date -u +%Y-%m-%d)
-            git commit -m "chore(pricing-sync): DB + reports + auto catalog + subscribers ${DATE}"
+            git commit -m "chore(pricing-sync): DB + reports + auto catalog ${DATE}"
             git push origin HEAD:main
           else
-            echo "No DB, report, auto-catalog, or subscriber changes to commit."
+            echo "No DB, report, or auto-catalog changes to commit."
           fi

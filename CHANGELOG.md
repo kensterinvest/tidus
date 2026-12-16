@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Subscriber emails are no longer committed.** `config/subscribers.yaml` is now
+  gitignored and untracked: the VPS sync wrapper and the emergency workflow stop
+  committing it, and the wrapper keeps the server copy across `git reset --hard`.
+  The emergency workflow can rebuild it from an optional `TIDUS_SUBSCRIBERS_YAML`
+  secret.
+
 ## [1.4.0] - 2026-06-06
 
 Bundles the deep-dive correctness fixes (live budget undercount, catalog-collapse
