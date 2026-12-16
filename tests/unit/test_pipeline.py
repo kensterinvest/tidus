@@ -19,6 +19,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 import pytest_asyncio
+import yaml
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
@@ -26,6 +27,7 @@ from tidus.auth.middleware import TokenPayload
 from tidus.db.engine import Base
 from tidus.db.registry_orm import ModelCatalogEntryORM, ModelCatalogRevisionORM
 from tidus.registry.pipeline import DryRunResult, PipelineResult, RegistryPipeline
+from tidus.settings import get_settings
 from tidus.sync.pricing.base import PriceQuote, PricingSource
 
 _POLICIES_PATH = str(Path(__file__).parent.parent.parent / "config" / "policies.yaml")
@@ -130,6 +132,14 @@ def _make_actor() -> TokenPayload:
 
 # ── Tests ─────────────────────────────────────────────────────────────────────
 
+def _pin_curated_catalog(tmp_path, monkeypatch, *specs: dict) -> None:
+    """Point the pipeline's curated catalog (models.yaml) at exactly these specs."""
+    entries = [{k: v for k, v in spec.items() if k != "schema_version"} for spec in specs]
+    path = tmp_path / "models.yaml"
+    path.write_text(yaml.safe_dump({"models": entries}), encoding="utf-8")
+    monkeypatch.setattr(get_settings(), "models_config_path", str(path))
+
+
 @pytest.mark.asyncio
 async def test_pipeline_creates_revision_on_price_change(sf):
     """A 100% price increase (above 5% threshold) creates a new ACTIVE revision."""
@@ -155,8 +165,9 @@ async def test_pipeline_creates_revision_on_price_change(sf):
 
 
 @pytest.mark.asyncio
-async def test_pipeline_returns_none_when_no_changes(sf):
-    """Identical prices (delta=0) produce no new revision."""
+async def test_pipeline_returns_none_when_no_changes(sf, tmp_path, monkeypatch):
+    """Identical prices (delta=0) and no curated drift produce no new revision."""
+    _pin_curated_catalog(tmp_path, monkeypatch, _spec_dict("gpt-4o", input_price=5.0))
     await _seed_active_revision(sf, input_price=5.0)
     source = _SimpleSource([_make_quote(input_price=5.0)])  # same price
 
@@ -169,6 +180,37 @@ async def test_pipeline_returns_none_when_no_changes(sf):
     async with sf() as session:
         revisions = (await session.execute(select(ModelCatalogRevisionORM))).scalars().all()
     assert len(revisions) == 1
+
+
+@pytest.mark.asyncio
+async def test_pipeline_reconciles_curated_fields_without_price_change(sf, tmp_path, monkeypatch):
+    """A curated model whose database spec drifted from models.yaml gets a new
+    revision even when no price moved. The new entry takes the curated fields
+    and keeps the database price (models.yaml prices are stale seeds)."""
+    curated = _spec_dict("gpt-4o", input_price=1.0) | {
+        "tier": 1,
+        "capabilities": ["chat", "code", "reasoning"],
+        "min_complexity": "moderate",
+    }
+    _pin_curated_catalog(tmp_path, monkeypatch, curated)
+    await _seed_active_revision(sf, input_price=5.0)        # database: tier 2, chat only, simple
+    source = _SimpleSource([_make_quote(input_price=5.0)])  # price unchanged
+
+    with patch("tidus.registry.validators.CanaryProbe.run", new_callable=AsyncMock) as mock_canary:
+        mock_canary.return_value = (True, [])
+        result = await RegistryPipeline(sf).run_price_sync_cycle([source], _POLICIES_PATH)
+
+    assert isinstance(result, PipelineResult)
+    assert result.changes == []  # no price-change records for static fields
+    assert {r["field"] for r in result.reconciled} == {"tier", "capabilities", "min_complexity"}
+    async with sf() as session:
+        entry = (await session.execute(
+            select(ModelCatalogEntryORM).where(ModelCatalogEntryORM.revision_id == result.revision_id)
+        )).scalar_one()
+    assert entry.spec_json["tier"] == 1
+    assert entry.spec_json["capabilities"] == ["chat", "code", "reasoning"]
+    assert entry.spec_json["min_complexity"] == "moderate"
+    assert entry.spec_json["input_price"] == 5.0
 
 
 @pytest.mark.asyncio
@@ -273,10 +315,18 @@ async def test_pipeline_returns_none_when_no_active_revision(sf):
 
 
 @pytest.mark.asyncio
-async def test_pipeline_returns_none_on_tier2_validation_failure(sf):
-    """Tier 2 violation (local model with price > 0) → returns None, no revision created."""
-    # Seed a local model that is currently free
-    local_spec = {**_spec_dict("gemini-nano", input_price=0.0), "is_local": True, "output_price": 0.0}
+async def test_pipeline_returns_none_on_tier2_validation_failure(sf, tmp_path, monkeypatch):
+    """Tier 2 violation (local model with price > 0) → returns None, no revision created.
+
+    The price loop skips local models, so a price quote can't make a local model
+    paid. The violation arises when models.yaml marks a model local while the
+    database still holds its price: reconcile copies is_local, the price stays
+    (prices are sync-managed), and the InvariantValidator must stop the revision.
+    """
+    _pin_curated_catalog(
+        tmp_path, monkeypatch,
+        {**_spec_dict("gemini-nano", input_price=0.0), "is_local": True, "output_price": 0.0},
+    )
     revision_id = f"rev-{uuid.uuid4().hex[:8]}"
     async with sf() as session:
         session.add(ModelCatalogRevisionORM(
@@ -285,21 +335,15 @@ async def test_pipeline_returns_none_on_tier2_validation_failure(sf):
         ))
         session.add(ModelCatalogEntryORM(
             id=str(uuid.uuid4()), revision_id=revision_id,
-            model_id="gemini-nano", spec_json=local_spec, schema_version=1,
+            model_id="gemini-nano", spec_json=_spec_dict("gemini-nano", input_price=5.0),
+            schema_version=1,
         ))
         await session.commit()
+    source = _SimpleSource([_make_quote("gemini-nano", input_price=5.0)])  # price unchanged
 
-    # Source returns a price for the local model — this violates InvariantValidator
-    quote = PriceQuote(
-        model_id="gemini-nano",
-        input_price=5.0,  # local model should be free!
-        output_price=10.0,
-        cache_read_price=0.0, cache_write_price=0.0,
-        currency="USD", effective_date=date.today(),
-        retrieved_at=datetime.now(UTC),
-        source_name="test_source", source_confidence=0.9,
-    )
-    source = _SimpleSource([quote])
+    dry = await RegistryPipeline(sf).run_price_sync_cycle([source], _POLICIES_PATH, dry_run=True)
+    assert isinstance(dry, DryRunResult)
+    assert any("is_local=True" in e for e in dry.validation_errors), dry.validation_errors
 
     result = await RegistryPipeline(sf).run_price_sync_cycle([source], _POLICIES_PATH)
     assert result is None
