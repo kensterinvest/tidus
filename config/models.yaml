@@ -734,7 +734,7 @@ models:
   - chat
   - code
   - extraction
-  min_complexity: trivial
+  min_complexity: simple
   max_complexity: moderate
   is_local: false
   enabled: true
@@ -1921,7 +1921,7 @@ models:
   - code
   - extraction
   - multimodal
-  min_complexity: trivial
+  min_complexity: simple
   max_complexity: moderate
   is_local: false
   enabled: true

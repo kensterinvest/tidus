@@ -38,6 +38,12 @@ _COMPLEXITY_ORDER: dict[Complexity, int] = {
     Complexity.critical: 3,
 }
 
+# The same ordering keyed by raw string. ModelSpec.min_complexity and
+# max_complexity are plain ``str`` fields, so catalog data can hold values
+# outside the enum; looking them up by string lets an unknown value fall back
+# to the open-ended default instead of raising ValueError from Complexity(value).
+_COMPLEXITY_ORDER_BY_VALUE: dict[str, int] = {c.value: rank for c, rank in _COMPLEXITY_ORDER.items()}
+
 
 class CapabilityMatcher:
     """Filters a list of ModelSpec objects against a TaskDescriptor.
@@ -153,8 +159,8 @@ class CapabilityMatcher:
         # reasoning (wasteful / wrong tool) and catches max_complexity violations
         # explicitly rather than relying solely on the tier ceiling.
         task_order = _COMPLEXITY_ORDER[task.complexity]
-        model_min = _COMPLEXITY_ORDER.get(Complexity(spec.min_complexity), 0)
-        model_max = _COMPLEXITY_ORDER.get(Complexity(spec.max_complexity), 3)
+        model_min = _COMPLEXITY_ORDER_BY_VALUE.get(spec.min_complexity, 0)
+        model_max = _COMPLEXITY_ORDER_BY_VALUE.get(spec.max_complexity, 3)
         if task_order < model_min or task_order > model_max:
             return RejectionReason.complexity_mismatch
 
