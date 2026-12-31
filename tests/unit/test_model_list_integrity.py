@@ -132,6 +132,12 @@ async def test_models_the_vendor_does_not_offer_are_not_promoted(tmp_path, vendo
     assert result.skipped_unavailable == 1
 
 
+def test_pro_mode_listings_leave_one_sync_after_the_clean_up():
+    assert not is_unavailable("openai/gpt-6.2-sol-pro", date(2027, 1, 3))
+    assert is_unavailable("openai/gpt-6.2-sol-pro", date(2027, 1, 4))
+    assert not is_unavailable("openai/gpt-5.4-pro", date(2027, 1, 4))
+
+
 def test_announced_shutdown_takes_effect_on_its_date():
     assert not is_unavailable("openai/gpt-4o", date(2027, 1, 13))
     assert is_unavailable("openai/gpt-4o:batch", date(2027, 1, 14))

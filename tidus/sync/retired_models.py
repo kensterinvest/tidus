@@ -17,6 +17,7 @@ Checked against the vendors' own pages on 2026-12-31:
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from tidus.sync.openrouter_id_map import strip_variant
@@ -91,11 +92,19 @@ _RESTRICTED_PREFIXES = (
     "openai/gpt-6.2-cyber",
 )
 
+# From GPT-5.6 on, "pro" is a request setting at OpenAI, not a model of its own.
+_PRO_MODE = re.compile(r"openai/gpt-(5\.6|[6-9](\.\d+)?)-[a-z]+-pro")
+# One sync after the 2026-12-31 clean-up: dropping both sets at once would come
+# close to the limit on how many models a single sync may retire.
+_PRO_MODE_FROM = date(2027, 1, 4)
+
 
 def is_unavailable(or_id: str, on: date) -> bool:
     """True when an ordinary customer cannot call this model on ``on``."""
     base = strip_variant(or_id)
     if base.startswith(_RESTRICTED_PREFIXES):
+        return True
+    if on >= _PRO_MODE_FROM and _PRO_MODE.fullmatch(base):
         return True
     shutdown = SHUTDOWN_DATES.get(base)
     return shutdown is not None and on >= shutdown
