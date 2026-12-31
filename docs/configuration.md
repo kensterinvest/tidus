@@ -262,7 +262,9 @@ Only the keys for vendors you intend to use are required. Tidus routes only to m
 
 ## Subscribers
 
-The weekly pricing report subscriber list lives in `config/subscribers.yaml`:
+The weekly pricing report subscriber list lives in `config/subscribers.yaml`. The file
+is gitignored and stays on the server, because it holds email addresses and this
+repository is public; the web service creates it on the first sign-up:
 
 ```yaml
 subscribers:

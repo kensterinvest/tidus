@@ -214,11 +214,11 @@ systemd: tidus-sync.timer (Sun + Wed 02:00 UTC) → tidus-sync.service
          ↓
          deploy/sync_wrapper.sh
            1. flock /var/lock/tidus-sync.lock
-           2. stash config/subscribers.yaml (writes from web service)
+           2. back up config/subscribers.yaml (gitignored; written by the web service)
            3. git fetch + reset --hard origin/main
-           4. restore stashed subscribers.yaml
+           4. restore subscribers.yaml if the reset removed it
            5. uv run python scripts/weekly_full_sync.py
-           6. commit tidus.db + reports/ + config/models.auto.yaml + config/subscribers.yaml
+           6. commit tidus.db + reports/ + config/models.auto.yaml (never subscribers.yaml)
            7. git push origin main (via deploy key)
 ```
 

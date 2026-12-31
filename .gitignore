@@ -23,6 +23,11 @@ env/
 # uv
 .uv/
 
+# Live subscriber list (email addresses). The web service writes it on the
+# server; it must never be committed because this repo is public. The emergency
+# GitHub workflow rebuilds it from the TIDUS_SUBSCRIBERS_YAML secret.
+config/subscribers.yaml
+
 # Database
 *.db
 *.sqlite
