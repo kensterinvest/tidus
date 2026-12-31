@@ -35,7 +35,10 @@ def _get_client():
         except ImportError as exc:
             raise RuntimeError("openai not installed: pip install openai") from exc
         settings = get_settings()
-        _client = AsyncOpenAI(api_key=settings.openai_api_key)
+        _client = AsyncOpenAI(
+            api_key=settings.openai_api_key,
+            max_retries=0,  # with_retry() is the only retry layer
+        )
     return _client
 
 

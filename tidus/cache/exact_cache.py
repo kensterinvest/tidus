@@ -45,10 +45,21 @@ class ExactCache:
         self.hits: int = 0
         self.misses: int = 0
 
-    def make_key(self, team_id: str, messages: list[dict], model_id: str) -> str:
-        """SHA-256 hash of team_id + canonicalised messages + model_id."""
+    def make_key(
+        self,
+        team_id: str,
+        messages: list[dict],
+        model_id: str,
+        max_output_tokens: int | None = None,
+    ) -> str:
+        """SHA-256 hash of team_id + canonicalised messages + model_id + output limit."""
         payload = json.dumps(
-            {"team_id": team_id, "messages": messages, "model_id": model_id},
+            {
+                "team_id": team_id,
+                "messages": messages,
+                "model_id": model_id,
+                "max_output_tokens": max_output_tokens,
+            },
             sort_keys=True,
             ensure_ascii=False,
         )

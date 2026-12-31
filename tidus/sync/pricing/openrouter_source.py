@@ -57,7 +57,9 @@ import structlog
 
 from tidus.sync.openrouter_id_map import (
     OPENROUTER_TO_TIDUS,
+    base_listings_first,
     canonical_from_openrouter,
+    is_repriced_variant,
     strip_variant,
 )
 from tidus.sync.pricing.base import PriceQuote, PricingSource
@@ -136,9 +138,9 @@ class OpenRouterPricingSource(PricingSource):
         quotes: list[PriceQuote] = []
         seen_canonical: set[str] = set()
 
-        for item in items:
+        for item in base_listings_first(items):
             or_id = (item.get("id") or "").strip()
-            if not or_id:
+            if not or_id or is_repriced_variant(or_id):
                 continue
 
             canonical = _canonical_from_openrouter(or_id)

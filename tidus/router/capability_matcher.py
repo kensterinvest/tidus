@@ -45,6 +45,10 @@ _COMPLEXITY_ORDER: dict[Complexity, int] = {
 _COMPLEXITY_ORDER_BY_VALUE: dict[str, int] = {c.value: rank for c, rank in _COMPLEXITY_ORDER.items()}
 
 
+# The only adapter that runs on the operator's own hardware.
+_LOCAL_VENDOR = "ollama"
+
+
 class CapabilityMatcher:
     """Filters a list of ModelSpec objects against a TaskDescriptor.
 
@@ -150,8 +154,12 @@ class CapabilityMatcher:
         if required_capability and required_capability not in spec.capabilities:
             return RejectionReason.domain_not_supported
 
-        # Confidential tasks must stay on local/on-prem models
-        if task.privacy == Privacy.confidential and not spec.is_local:
+        # Confidential tasks must stay on local/on-prem models. The vendor check
+        # is deliberate: every other adapter calls a remote API, so a catalog
+        # entry wrongly marked is_local must not be enough to let the text out.
+        if task.privacy == Privacy.confidential and not (
+            spec.is_local and spec.vendor == _LOCAL_VENDOR
+        ):
             return RejectionReason.privacy_violation
 
         # Task complexity must fall within the model's designed operating range.

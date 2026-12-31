@@ -57,7 +57,7 @@ Each entry defines one model. Fields are validated against `ModelSpec` (Pydantic
 | `premium` | 1 | Planning, reasoning, compliance, critical decisions | o3, claude-opus-4-6, gpt-5-codex, deepseek-r1 |
 | `mid` | 2 | Summarisation, extraction, complex code, routine tasks | claude-sonnet-4-6, deepseek-v3, mistral-large-3 |
 | `economy` | 3 | Classification, filtering, simple code, pre-processing | claude-haiku-4-5, gpt-4o-mini, mistral-small |
-| `local` | 4 | On-prem, zero API cost, privacy-sensitive | llama4-maverick-ollama, gemini-nano, phi-4-ollama |
+| `local` | 4 | On-prem, zero API cost, privacy-sensitive | llama4-maverick-ollama, phi-4-ollama |
 
 ### Complexity Values
 

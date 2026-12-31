@@ -11,7 +11,8 @@ Covers:
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime
+from dataclasses import replace
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
@@ -226,6 +227,35 @@ def test_two_source_large_disagreement_flagged_and_confidence_penalised():
     assert result.flagged_disagreements.get("gpt-4o") == pytest.approx(10.0)
     # winner (higher-confidence b) carries reduced confidence to propagate distrust
     assert result.quotes["gpt-4o"].source_confidence == pytest.approx(0.55)  # 0.85 − 0.30
+
+
+def test_large_disagreement_keeps_the_vendor_verified_price():
+    vendor = make_quote(input_price=2.0, source_name="hardcoded", source_confidence=0.7)
+    broker = make_quote(input_price=0.3, source_name="openrouter", source_confidence=0.75)
+    result = PriceConsensus().resolve([vendor, broker])
+    assert result.quotes["gpt-4o"].input_price == 2.0
+    assert result.quotes["gpt-4o"].source_confidence == pytest.approx(0.4)
+
+
+@pytest.mark.parametrize(("age_days", "expected"), [(0, 2.0), (21, 2.0), (22, 1.5)])
+def test_vendor_price_wins_only_while_recently_checked(age_days, expected):
+    broker = make_quote(input_price=1.5, source_name="openrouter", source_confidence=0.75)
+    vendor = replace(
+        make_quote(input_price=2.0, source_name="hardcoded", source_confidence=0.7),
+        effective_date=broker.retrieved_at.date() - timedelta(days=age_days),
+        retrieved_at=broker.retrieved_at,
+    )
+    assert PriceConsensus().resolve([vendor, broker]).quotes["gpt-4o"].input_price == expected
+
+
+def test_unlisted_cache_price_is_taken_from_the_live_source():
+    vendor = replace(make_quote(input_price=2.0, source_name="hardcoded"), cache_write_price=0.4)
+    broker = replace(
+        make_quote(input_price=1.5, source_name="openrouter", source_confidence=0.75),
+        cache_read_price=0.2, cache_write_price=0.9,
+    )
+    quote = PriceConsensus().resolve([vendor, broker]).quotes["gpt-4o"]
+    assert (quote.input_price, quote.cache_read_price, quote.cache_write_price) == (2.0, 0.2, 0.4)
 
 
 def test_two_source_small_spread_not_flagged():

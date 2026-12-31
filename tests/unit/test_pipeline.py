@@ -165,6 +165,22 @@ async def test_pipeline_creates_revision_on_price_change(sf):
 
 
 @pytest.mark.asyncio
+async def test_live_source_outage_does_not_publish_the_hand_written_prices(sf):
+    """OpenRouter down: the built-in table must not replace the live prices."""
+    await _seed_active_revision(sf, input_price=5.0)
+
+    class _Table(_SimpleSource):
+        source_name = "hardcoded"
+
+    table, down = _Table([_make_quote(input_price=10.0)]), _SimpleSource([])
+    with patch("tidus.registry.validators.CanaryProbe.run", new_callable=AsyncMock) as canary:
+        canary.return_value = (True, [])
+        assert await RegistryPipeline(sf).run_price_sync_cycle([table, down], _POLICIES_PATH) is None
+        # On its own (live source switched off on purpose) the table still counts.
+        assert await RegistryPipeline(sf).run_price_sync_cycle([table], _POLICIES_PATH) is not None
+
+
+@pytest.mark.asyncio
 async def test_pipeline_returns_none_when_no_changes(sf, tmp_path, monkeypatch):
     """Identical prices (delta=0) and no curated drift produce no new revision."""
     _pin_curated_catalog(tmp_path, monkeypatch, _spec_dict("gpt-4o", input_price=5.0))

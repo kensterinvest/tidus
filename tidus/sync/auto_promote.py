@@ -59,6 +59,7 @@ from tidus.sync.ai_verifier import (
     MarketCandidate,
 )
 from tidus.sync.discovery.base import DiscoveredModel
+from tidus.sync.retired_models import is_unavailable
 
 log = structlog.get_logger(__name__)
 
@@ -66,8 +67,7 @@ log = structlog.get_logger(__name__)
 # Vendors with a NATIVE execution adapter in tidus/adapters/. Served directly
 # (no OpenRouter markup); route_id stays None.
 _NATIVE_VENDORS: frozenset[str] = frozenset({
-    "openai", "anthropic", "google", "mistral", "deepseek", "xai",
-    "moonshot", "cohere", "qwen", "alibaba", "meta",
+    "openai", "anthropic", "google", "mistral", "deepseek", "xai", "moonshot",
 })
 
 # Expanded, vetted vendors WITHOUT a native adapter — served via the universal
@@ -78,6 +78,15 @@ _OPENROUTER_VENDORS: frozenset[str] = frozenset({
     "nvidia", "minimax", "tencent", "amazon", "baidu",
     "ai21", "allenai", "bytedance", "bytedance-seed", "arcee-ai",
     "zhipu",
+    # No native adapter exists for these, so without a route_id an auto-promoted
+    # entry would be eligible for routing and then fail at dispatch.
+    "cohere", "qwen", "alibaba", "meta", "perplexity",
+    # Labs with general-purpose models and public per-token prices, added
+    # 2026-12-31. Role-play fine-tunes, single-purpose tools (code apply,
+    # tool-call extraction) and routers stay out on purpose.
+    "stepfun", "xiaomi", "thinkingmachines", "sakana", "inclusionai",
+    "upstage", "prime-intellect", "reflection", "writer", "ibm-granite",
+    "liquid", "fireworks", "rekaai",
 })
 
 # Vendors we promote at all (native OR OpenRouter-served). A vendor outside this
@@ -134,9 +143,13 @@ def _infer_capabilities(raw_meta: dict, context_length: int) -> list[str]:
 # trust the magazine's pending-review surface for these and require a
 # hand edit before they route.
 _SKIP_PATTERNS: tuple[re.Pattern, ...] = (
-    re.compile(r":(free|nitro|beta|nightly|experimental|preview)"),
+    # `batch` and `tee` are the same model at a different price. Promoting one
+    # would record a discounted or marked-up price as the standard one.
+    re.compile(r":(free|nitro|beta|nightly|experimental|preview|batch|tee)"),
     re.compile(r"-(preview|experimental|test|alpha|beta|nightly)(-|$)"),
     re.compile(r"^(test-|stub-)"),
+    # Cheaper only because the vendor may train on what is sent.
+    re.compile(r"-contributor$"),
 )
 
 
@@ -149,6 +162,7 @@ class AutoPromoteResult:
     skipped_unknown_vendor: int          # vendor not in adapter set
     skipped_no_price: int                # missing or zero pricing
     skipped_variant: int                 # `:free`, `-preview`, etc.
+    skipped_unavailable: int = 0         # shut down or restricted by the vendor
     ai_rejected: int = 0                 # passed rule-based filters but Claude said no
 
     @property
@@ -159,6 +173,7 @@ class AutoPromoteResult:
             + self.skipped_unknown_vendor
             + self.skipped_no_price
             + self.skipped_variant
+            + self.skipped_unavailable
             + self.ai_rejected
         )
 
@@ -195,6 +210,26 @@ def _parse_pricing(meta: dict) -> tuple[float, float, float, float] | None:
     )
 
 
+def _parse_long_prompt(meta: dict) -> dict:
+    """Return the ModelSpec long-prompt fields, or {} if the price is flat.
+
+    OpenRouter lists a dearer rate for long prompts as an override with
+    ``min_prompt_tokens``. ModelSpec holds one step, so the first one is used.
+    """
+    steps = [
+        o for o in (meta.get("pricing") or {}).get("overrides") or []
+        if o.get("min_prompt_tokens") and o.get("prompt") and o.get("completion")
+    ]
+    if not steps:
+        return {}
+    step = min(steps, key=lambda o: int(o["min_prompt_tokens"]))
+    return {
+        "long_prompt_threshold": int(step["min_prompt_tokens"]),
+        "long_prompt_input_price": float(step["prompt"]) * 1000,
+        "long_prompt_output_price": float(step["completion"]) * 1000,
+    }
+
+
 def _build_spec(model: DiscoveredModel, prices: tuple[float, float, float, float]) -> ModelSpec:
     """Build the conservative ModelSpec for an auto-promoted discovery."""
     input_p, output_p, cache_r, cache_w = prices
@@ -209,7 +244,11 @@ def _build_spec(model: DiscoveredModel, prices: tuple[float, float, float, float
     # INVARIANT: route_id is set IFF the vendor has no native adapter (served via
     # OpenRouter). It is both the OpenRouter execution id and the marker the
     # routability flag gates on. Native vendors keep route_id=None.
-    route_id = model.vendor_id if model.vendor in _OPENROUTER_VENDORS else None
+    # gpt-oss is OpenAI's open-weight line: other hosts run it, OpenAI's API does not.
+    via_openrouter = (
+        model.vendor in _OPENROUTER_VENDORS or model.vendor_id.startswith("openai/gpt-oss-")
+    )
+    route_id = model.vendor_id if via_openrouter else None
 
     return ModelSpec.model_validate({
         "model_id":         model.model_id,
@@ -222,6 +261,7 @@ def _build_spec(model: DiscoveredModel, prices: tuple[float, float, float, float
         "output_price":     output_p,
         "cache_read_price": cache_r,
         "cache_write_price": cache_w,
+        **_parse_long_prompt(raw_meta),
         "tokenizer":        tokenizer,
         "latency_p50_ms":   1500,                    # placeholder; health probe will refine
         "capabilities":     _infer_capabilities(raw_meta, context_length),
@@ -302,6 +342,7 @@ class AutoPromoter:
         skipped_unknown_vendor = 0
         skipped_no_price = 0
         skipped_variant = 0
+        skipped_unavailable = 0
         seen_canonicals: set[str] = set()
 
         if not self._enabled:
@@ -344,6 +385,10 @@ class AutoPromoter:
 
             if _is_skip_variant(model.vendor_id or canonical):
                 skipped_variant += 1
+                continue
+
+            if is_unavailable(model.vendor_id or canonical, date.today()):
+                skipped_unavailable += 1
                 continue
 
             prices = _parse_pricing(model.raw_metadata or {})
@@ -450,6 +495,7 @@ class AutoPromoter:
             skipped_unknown_vendor=skipped_unknown_vendor,
             skipped_no_price=skipped_no_price,
             skipped_variant=skipped_variant,
+            skipped_unavailable=skipped_unavailable,
             ai_rejected=ai_rejected_count,
         )
 

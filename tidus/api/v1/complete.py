@@ -44,6 +44,9 @@ log = structlog.get_logger(__name__)
 
 router = APIRouter(tags=["complete"])
 
+# Vendor wordings for "the model finished its answer".
+_FINISHED_REASONS = frozenset({"stop", "end_turn", "stop_sequence"})
+
 
 # ── Request / Response models ─────────────────────────────────────────────────
 
@@ -272,6 +275,7 @@ async def complete(
     if cache_eligible:
         cache_key = exact_cache.make_key(
             effective_team_id, req.messages, decision.chosen_model_id,
+            task.estimated_output_tokens,
         )
         cached_content = await exact_cache.get(cache_key)
         if cached_content is not None:
@@ -443,8 +447,15 @@ async def complete(
     # Log cost to DB (non-fatal) — pass actual_cost so DB reflects real billed amount
     await cost_logger.record(task, decision, response, spec.vendor, actual_cost)
 
-    # Populate ExactCache (skip for confidential — guarded above)
-    if cache_key is not None and exact_cache is not None:
+    # Populate ExactCache (skip for confidential — guarded above). Only finished
+    # replies are stored, and only under the model the key was made for: a
+    # cut-off or fallback answer must not be served later as the real one.
+    if (
+        cache_key is not None
+        and exact_cache is not None
+        and response.finish_reason in _FINISHED_REASONS
+        and decision.fallback_from is None
+    ):
         await exact_cache.set(cache_key, response.content, response.model_id)
 
     # Audit trail (non-fatal)

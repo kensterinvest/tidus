@@ -35,7 +35,10 @@ def _get_client():
         except ImportError as exc:
             raise RuntimeError("anthropic not installed: pip install anthropic") from exc
         settings = get_settings()
-        _client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)
+        _client = anthropic.AsyncAnthropic(
+            api_key=settings.anthropic_api_key,
+            max_retries=0,  # with_retry() is the only retry layer
+        )
     return _client
 
 

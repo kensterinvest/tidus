@@ -152,6 +152,7 @@ async def main() -> int:
             f"unknown vendor: {ap_result.skipped_unknown_vendor}, "
             f"no price: {ap_result.skipped_no_price}, "
             f"variant: {ap_result.skipped_variant}, "
+            f"shut down or restricted: {ap_result.skipped_unavailable}, "
             f"AI-rejected: {ap_result.ai_rejected}"
         )
     else:
@@ -195,7 +196,7 @@ async def main() -> int:
             print("ERROR: No active revision found. Run the seeder first.")
             return 1
         active_revision_id = rev.revision_id
-        print(f"       No price changes. Using active revision: {active_revision_id}")
+        print(f"       No new revision (see log for why). Using: {active_revision_id}")
 
     # ── Step 4: Weekly snapshot (time-series row) ────────────────────────────
     print("[4/8] Writing weekly snapshot...")
@@ -230,6 +231,9 @@ async def main() -> int:
     generator = PricingReportGenerator(sf)
     report = await generator.generate(
         revision_id=active_revision_id,
+        # Without a new revision, compare with itself: the default base would
+        # send the previous issue's changes again as if they were new.
+        base_revision_id=active_revision_id if result is None else None,
         discovery_report=discovery_report,
         drift_alarm_days=drift_alarm_days,
         ai_rejected=ai_rejected_from_pipeline,
@@ -262,12 +266,16 @@ async def main() -> int:
     subscribers = load_subscribers()
     subject = f"Tidus Pricing Update — {report.report_date}"
     delivery = ReportDelivery()
-    delivered = delivery.deliver(
-        report_markdown=report.markdown,
-        subject=subject,
-        subscribers=subscribers,
-        report_html=report.html,
-    )
+    try:
+        delivered = delivery.deliver(
+            report_markdown=report.markdown,
+            subject=subject,
+            subscribers=subscribers,
+            report_html=report.html,
+        )
+    except Exception as exc:  # a mail problem must not lose the run's data
+        delivered = 0
+        print(f"       ERROR: delivery stopped: {type(exc).__name__}")
     print(f"       Delivered to {delivered}/{len(subscribers)} subscribers")
 
     # Telegram delivery (additive, env-gated, fail-open — see telegram_delivery.py)
@@ -280,7 +288,7 @@ async def main() -> int:
     # ── Step 8: Regenerate index.html + push to GitHub ───────────────────────
     print("[8/8] Updating landing page + pushing to GitHub...")
     updater = LandingPageUpdater()
-    ok = await updater.update(sf)
+    ok = await updater.update(sf, unchanged=result is None)
     print(f"       Landing update: {'success' if ok else 'failed'}")
 
     return 0 if ok else 1

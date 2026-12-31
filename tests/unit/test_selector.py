@@ -42,7 +42,7 @@ def _make_spec(
 ) -> ModelSpec:
     return ModelSpec(
         model_id=model_id,
-        vendor="test",
+        vendor="ollama" if is_local else "test",
         tier=ModelTier(tier),
         max_context=max_context,
         input_price=input_price,

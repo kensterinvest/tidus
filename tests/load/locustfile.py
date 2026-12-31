@@ -93,7 +93,7 @@ class RouteUser(HttpUser):
             if resp.status_code == 200:
                 data = resp.json()
                 model_id = data.get("chosen_model_id", "")
-                if "ollama" not in model_id and model_id != "gemini-nano":
+                if "ollama" not in model_id:
                     resp.failure(
                         f"Confidential task routed to non-local model: {model_id}"
                     )

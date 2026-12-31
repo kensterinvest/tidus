@@ -59,10 +59,35 @@ def _to_genai_messages(messages: list[dict]) -> tuple[str | None, list[dict]]:
     return system, history
 
 
+def _reply_text(response) -> str:
+    """Reply text, or "" when the model stopped before writing any.
+
+    ``response.text`` raises in that case (for example when thinking used the
+    whole output limit). The call was still billed, so it must not be treated
+    as a failure and refunded.
+    """
+    try:
+        return response.text or ""
+    except ValueError:
+        return ""
+
+
+def _billed_tokens(usage) -> tuple[int, int]:
+    """(input, output) as Google bills them.
+
+    Thinking is billed as output but left out of ``candidates_token_count``;
+    the total includes it.
+    """
+    prompt = usage.prompt_token_count or 0
+    visible = usage.candidates_token_count or 0
+    total = getattr(usage, "total_token_count", 0) or 0
+    return prompt, max(visible, total - prompt)
+
+
 @register_adapter
 class GoogleAdapter(AbstractModelAdapter):
     vendor = "google"
-    supported_model_ids = ["gemini-3.1-pro", "gemini-3.1-flash", "gemini-nano"]
+    supported_model_ids = ["gemini-3.1-pro", "gemini-3.1-flash"]
 
     async def complete(self, model_id: str, task) -> AdapterResponse:
         genai = _get_genai()
@@ -99,9 +124,8 @@ class GoogleAdapter(AbstractModelAdapter):
         )
         latency_ms = (time.monotonic() - start) * 1000
 
-        content = response.text or ""
-        input_tokens = response.usage_metadata.prompt_token_count or 0
-        output_tokens = response.usage_metadata.candidates_token_count or 0
+        content = _reply_text(response)
+        input_tokens, output_tokens = _billed_tokens(response.usage_metadata)
 
         # Read the actual finish reason from the candidate instead of hard-coding "stop".
         # Catches SAFETY / MAX_TOKENS stops that were previously misreported.

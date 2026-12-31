@@ -14,12 +14,14 @@ from collections import defaultdict
 from time import time
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from tidus.api.v1.subscribe import router as subscribe_router
 
 _RATE_WINDOW_SEC = 60.0
 _RATE_MAX_PER_IP = 5
+_RATE_MAX_TRACKED_IPS = 1000  # prune idle entries beyond this
 _buckets: dict[str, list[float]] = defaultdict(list)
 
 
@@ -29,6 +31,12 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=None,
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_input(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """Plain message: the default reply repeats the input, which can be unprintable."""
+    return JSONResponse({"detail": "Please enter a valid email address."}, status_code=422)
 
 
 @app.middleware("http")
@@ -42,6 +50,9 @@ async def rate_limit_subscribe(request: Request, call_next):
             request.client.host if request.client else "unknown"
         )
         now = time()
+        if len(_buckets) > _RATE_MAX_TRACKED_IPS:
+            for old_ip in [k for k, v in _buckets.items() if not v or v[-1] <= now - _RATE_WINDOW_SEC]:
+                del _buckets[old_ip]
         bucket = [t for t in _buckets[ip] if t > now - _RATE_WINDOW_SEC]
         if len(bucket) >= _RATE_MAX_PER_IP:
             return JSONResponse(

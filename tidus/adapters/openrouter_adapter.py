@@ -49,7 +49,11 @@ def _get_client():
         # openrouter_base_url is the bare host ("https://openrouter.ai"); the
         # OpenAI-compatible API lives under /api/v1.
         base = settings.openrouter_base_url.rstrip("/") + "/api/v1"
-        _client = AsyncOpenAI(base_url=base, api_key=settings.openrouter_api_key)
+        _client = AsyncOpenAI(
+            base_url=base,
+            api_key=settings.openrouter_api_key,
+            max_retries=0,  # with_retry() is the only retry layer
+        )
     return _client
 
 

@@ -44,7 +44,7 @@ from tidus.db.repositories.registry_repo import (
     get_revision_by_id,
 )
 from tidus.models.model_registry import ModelSpec
-from tidus.registry.reconcile import reconcile_curated_specs
+from tidus.registry.reconcile import LONG_PROMPT_FIELDS, reconcile_curated_specs
 from tidus.registry.validators import CanaryProbe, InvariantValidator, SchemaValidator
 from tidus.sync.pricing.base import PriceQuote, PricingSource
 from tidus.sync.pricing.consensus import ConsensusError, PriceConsensus
@@ -163,6 +163,17 @@ class RegistryPipeline:
                 if error is None:
                     all_quotes.extend(quotes)
                     sources_used.append(source.source_name)
+
+            # A live source that is configured but returned nothing means an
+            # outage. Going on would publish the hand-written table as a batch of
+            # price changes, then reverse them all on the next run.
+            live = [r for r in fetch_results if r[0].source_name != "hardcoded"]
+            if live and not any(quotes for _, quotes, _, _ in live):
+                log.error(
+                    "price_sync_no_live_prices",
+                    sources=[r[0].source_name for r in live],
+                )
+                return None
 
             # ── Step 4: consensus ─────────────────────────────────────────────
             try:
@@ -318,6 +329,7 @@ class RegistryPipeline:
                 ).list_all()
             }
             reconciled = reconcile_curated_specs(new_specs, curated_by_id)
+            reconciled += reconcile_curated_specs(new_specs, yaml_by_id, LONG_PROMPT_FIELDS)
             for model_id in sorted({r["model_id"] for r in reconciled}):
                 log.info(
                     "price_sync_curated_fields_reconciled",

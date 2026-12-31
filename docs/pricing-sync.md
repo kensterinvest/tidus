@@ -11,7 +11,7 @@ pass so models removed from `models.yaml` are dropped from new revisions.
 ┌──────────────────┐   ┌─────────────────────────────┐   ┌──────────────────────────────┐
 │  HardcodedSource │   │  OpenRouterPricingSource     │   │  TidusPricingFeedSource       │
 │  confidence=0.70 │   │  confidence=0.75             │   │  confidence=0.85 (optional)   │
-│  78 models        │   │  live; ~250 models           │   │  TIDUS_PRICING_FEED_URL        │
+│  105 models       │   │  live; ~250 models           │   │  TIDUS_PRICING_FEED_URL        │
 └────────┬─────────┘   └──────────────┬──────────────┘   └───────────────┬───────────────┘
          │ PriceQuote[]               │ PriceQuote[]                     │ PriceQuote[]
          └────────────────────────┬───┴──────────────────────────────────┘
@@ -55,7 +55,7 @@ delivered to subscribers — by email (Resend/SMTP) and/or Telegram (see
 
 1. Vendor discovery runs first (OpenRouter + per-vendor `/v1/models`), AutoPromoter writes verified-priced new entries to `config/models.auto.yaml`
 2. All available `PricingSource` instances are queried concurrently — HardcodedSource always, OpenRouterPricingSource by default, TidusPricingFeedSource if `TIDUS_PRICING_FEED_URL` is set
-3. `PriceConsensus` resolves quotes using MAD outlier detection; ties broken by source confidence, effective_date, retrieved_at (so a live OpenRouter quote dated today beats a stale hardcoded entry)
+3. `PriceConsensus` resolves quotes using MAD outlier detection; ties broken by source confidence, effective_date, retrieved_at . For models called at the vendor, the hand-checked price wins while its check date is at most 21 days old, or when the two differ by more than 2×; after that the live OpenRouter quote takes over. Models served through OpenRouter always use its price
 4. Models where the consensus price differs from the current active revision by ≥ `change_threshold` (1%, lowered from 5% in 2026-05-16 for finer detection of vendor adjustments) are collected
 5. `ClaudeAnomalyVerifier` second-opinions every change with abs(delta_pct) ≥ 50%; rejected changes revert before the revision is written
 6. If no models changed: exit — no new revision
@@ -69,7 +69,7 @@ delivered to subscribers — by email (Resend/SMTP) and/or Telegram (see
 
 ### HardcodedSource (`confidence=0.70`)
 
-Built-in price table in `tidus/sync/pricing/hardcoded_source.py`. Covers the 78 hand-curated
+Built-in price table in `tidus/sync/pricing/hardcoded_source.py`. Covers the 105 hand-curated
 routing-critical models — Anthropic, OpenAI, Google, Mistral, DeepSeek, xAI, Moonshot,
 MiniMax, Cohere, Qwen, Groq, Together AI, Perplexity. Always available; manually verified
 against official vendor pricing pages. This is the ground-truth fallback when external sources fail.

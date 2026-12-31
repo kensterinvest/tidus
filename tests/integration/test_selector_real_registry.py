@@ -333,7 +333,7 @@ async def test_selected_model_supports_requested_domain(selector, registry):
 # ── 2026-06-27 staleness fix: hard tasks route to current flagships ────────────
 
 _FLAGSHIPS_2026 = {
-    "gpt-5.5", "gpt-5.5-pro", "gpt-5.1-codex-max", "claude-opus-4.8",
+    "gpt-5.5", "gpt-5.5-pro", "gpt-5.1-codex-max", "claude-opus-4-8",
     "claude-fable-5", "grok-4.3", "deepseek-v4-pro", "qwen3.7-max",
 }
 
@@ -365,5 +365,5 @@ async def test_complex_code_routes_to_current_model(selector, registry):
     assert int(model.tier) <= 2
     # Cheapest-capable should land on a 2026-era model, not an April flagship.
     assert decision.chosen_model_id in (
-        _FLAGSHIPS_2026 | {"gemini-3.5-flash", "deepseek-v4-flash", "mistral-medium-3-5", "kimi-k2.6"}
+        _FLAGSHIPS_2026 | {"gemini-3.5-flash", "deepseek-v4-flash", "mistral-medium-3-5"}
     ), f"complex+code chose {decision.chosen_model_id}"

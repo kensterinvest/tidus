@@ -7,8 +7,10 @@ Routes:
 
 from __future__ import annotations
 
+import re
 from typing import Annotated
 
+import structlog
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, field_validator
@@ -17,7 +19,16 @@ from tidus.auth.middleware import TokenPayload
 from tidus.auth.rbac import Role, require_role
 from tidus.reporting.subscribers import add_subscriber, load_subscribers
 
+log = structlog.get_logger(__name__)
+
 router = APIRouter(tags=["Reports"])
+
+# Plain ASCII only. This endpoint is public and the sync job later logs and mails
+# every stored address, so one odd entry would affect every subscriber.
+_EMAIL_RE = re.compile(
+    r"[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}"
+    r"@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]"
+)
 
 # ── HTML subscribe page ────────────────────────────────────────────────────────
 
@@ -146,9 +157,14 @@ class SubscribeRequest(BaseModel):
     @classmethod
     def validate_email(cls, v: str) -> str:
         v = v.strip().lower()
-        if "@" not in v or "." not in v.split("@")[-1]:
+        if len(v) > 254 or not _EMAIL_RE.fullmatch(v):
             raise ValueError("Invalid email address")
         return v
+
+    @field_validator("name")
+    @classmethod
+    def clean_name(cls, v: str) -> str:
+        return "".join(ch for ch in v if ch.isprintable()).strip()[:100]
 
 
 @router.post("/subscribe", summary="Subscribe to weekly pricing reports")
@@ -160,7 +176,8 @@ async def subscribe(req: SubscribeRequest) -> JSONResponse:
     try:
         add_subscriber(req.email, req.name)
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
+        log.error("subscribe_failed", error=type(exc).__name__)
+        raise HTTPException(status_code=500, detail="Could not save the subscription.") from exc
 
     return JSONResponse(
         status_code=200,
