@@ -1787,6 +1787,9 @@ models:
   max_context: 200000
   input_price: 0.0001
   output_price: 0.0005
+  long_prompt_threshold: 100000
+  long_prompt_input_price: 0.0005
+  long_prompt_output_price: 0.0025
   tokenizer: anthropic
   latency_p50_ms: 250
   capabilities:
