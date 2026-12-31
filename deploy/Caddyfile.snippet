@@ -11,10 +11,12 @@ ai-router.z-tidus.com {
         reverse_proxy 127.0.0.1:9000
     }
 
-    # Static landing page from the repo working tree
+    # Landing page only. /opt/tidus is a full checkout with private runtime
+    # files in it, so every path is answered with index.html; never use
+    # try_files {path} here.
     handle {
         root * /opt/tidus
-        try_files {path} /index.html
+        rewrite * /index.html
         file_server
     }
 }

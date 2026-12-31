@@ -135,8 +135,12 @@ class LandingPageUpdater:
     def __init__(self, index_html_path: str = "index.html") -> None:
         self._index_path = Path(index_html_path)
 
-    async def update(self, session_factory) -> bool:
-        """Update index.html and push to both repos. Returns True on success."""
+    async def update(self, session_factory, *, unchanged: bool = False) -> bool:
+        """Update index.html and push it. Returns True on success.
+
+        ``unchanged``: this run made no new revision, so show no price changes
+        instead of repeating the previous issue's.
+        """
         from sqlalchemy import text
 
         from tidus.db.repositories.registry_repo import (
@@ -179,6 +183,8 @@ class LandingPageUpdater:
                 LIMIT 1
             """))).fetchone()
             prev_revision_id = row[0] if row else None
+            if unchanged:
+                prev_revision_id = active.revision_id
 
             issue_number = (await session.execute(text(
                 "SELECT COUNT(*) FROM model_catalog_revisions WHERE status != 'failed'"

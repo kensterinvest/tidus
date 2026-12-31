@@ -31,7 +31,7 @@ def _get_client():
     global _client
     if _client is None:
         try:
-            from mistralai import Mistral  # type: ignore[import-untyped]
+            from mistralai.client import Mistral  # type: ignore[import-untyped]
         except ImportError as exc:
             raise RuntimeError("mistralai not installed: pip install mistralai") from exc
         settings = get_settings()

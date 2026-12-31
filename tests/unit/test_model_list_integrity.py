@@ -15,6 +15,8 @@ import pytest
 import yaml
 
 from tidus.adapters.adapter_factory import list_adapters
+from tidus.models.model_registry import ModelSpec
+from tidus.registry.validators import InvariantValidator, SchemaValidator
 from tidus.sync.auto_promote import _KNOWN_VENDORS, _NATIVE_VENDORS, AutoPromoter
 from tidus.sync.discovery.base import DiscoveredModel
 from tidus.sync.openrouter_id_map import (
@@ -130,3 +132,10 @@ async def test_models_the_vendor_does_not_offer_are_not_promoted(tmp_path, vendo
 def test_announced_shutdown_takes_effect_on_its_date():
     assert not is_unavailable("openai/gpt-4o", date(2027, 1, 13))
     assert is_unavailable("openai/gpt-4o:batch", date(2027, 1, 14))
+
+
+def test_shipped_list_passes_the_checks_the_sync_applies():
+    """One entry that breaks these rules makes the sync reject the whole update."""
+    models = _all_models()
+    assert SchemaValidator().validate(models) == []
+    assert InvariantValidator().validate([ModelSpec.model_validate(m) for m in models]) == []

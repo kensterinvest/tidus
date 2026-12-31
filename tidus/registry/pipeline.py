@@ -164,6 +164,17 @@ class RegistryPipeline:
                     all_quotes.extend(quotes)
                     sources_used.append(source.source_name)
 
+            # A live source that is configured but returned nothing means an
+            # outage. Going on would publish the hand-written table as a batch of
+            # price changes, then reverse them all on the next run.
+            live = [r for r in fetch_results if r[0].source_name != "hardcoded"]
+            if live and not any(quotes for _, quotes, _, _ in live):
+                log.error(
+                    "price_sync_no_live_prices",
+                    sources=[r[0].source_name for r in live],
+                )
+                return None
+
             # ── Step 4: consensus ─────────────────────────────────────────────
             try:
                 consensus = PriceConsensus().resolve(all_quotes)

@@ -74,9 +74,9 @@ def test_confidential_task_routes_to_local(client):
     assert resp.status_code == 200
     body = resp.json()
     assert body["accepted"] is True
-    # Local models have model_ids ending in -ollama or are gemini-nano
+    # Local models have model_ids ending in -ollama
     model_id = body["chosen_model_id"]
-    assert "ollama" in model_id or model_id == "gemini-nano"
+    assert "ollama" in model_id
 
 
 def test_preferred_model_respected(client):

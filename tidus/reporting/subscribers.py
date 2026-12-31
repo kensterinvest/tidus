@@ -86,8 +86,13 @@ def add_subscriber(email: str, name: str = "") -> None:
 def _write_subscribers(entries: list[dict]) -> None:
     import yaml  # type: ignore[import-untyped]
     _SUBSCRIBERS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with _SUBSCRIBERS_FILE.open("w", encoding="utf-8") as f:
+    # Write a new file and swap it in, so a failed write cannot empty the list.
+    # 0640: these are personal data and must not be readable by the web server.
+    tmp = _SUBSCRIBERS_FILE.with_name(_SUBSCRIBERS_FILE.name + ".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        tmp.chmod(0o640)
         yaml.dump({"subscribers": entries}, f, default_flow_style=False, allow_unicode=True)
+    tmp.replace(_SUBSCRIBERS_FILE)
 
 
 class ReportDelivery:

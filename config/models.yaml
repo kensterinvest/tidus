@@ -472,25 +472,6 @@ models:
   - llama4-scout-ollama
   last_price_check: '2026-04-17'
   last_health_check: null
-- model_id: gemini-nano
-  vendor: google
-  tier: 4
-  max_context: 32000
-  input_price: 0.0
-  output_price: 0.0
-  tokenizer: google
-  latency_p50_ms: 100
-  capabilities:
-  - chat
-  - classification
-  min_complexity: simple
-  max_complexity: simple
-  is_local: false
-  enabled: false
-  deprecated: false
-  fallbacks: []
-  last_price_check: '2026-04-17'
-  last_health_check: null
 - model_id: mistral-large-3
   vendor: mistral
   tier: 2

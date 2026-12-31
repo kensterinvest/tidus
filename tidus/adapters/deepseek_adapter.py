@@ -42,6 +42,7 @@ def _get_client():
         _client = AsyncOpenAI(
             api_key=settings.deepseek_api_key,
             base_url=_DEEPSEEK_BASE_URL,
+            max_retries=0,  # with_retry() is the only retry layer
         )
     return _client
 

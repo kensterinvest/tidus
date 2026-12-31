@@ -41,6 +41,7 @@ def _get_client():
         _client = AsyncOpenAI(
             api_key=settings.xai_api_key,
             base_url=_XAI_BASE_URL,
+            max_retries=0,  # with_retry() is the only retry layer
         )
     return _client
 

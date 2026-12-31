@@ -72,7 +72,23 @@ git add tidus.db reports/ config/models.auto.yaml 2>/dev/null || true
 if ! git diff --cached --quiet; then
     TODAY=$(date -u +%Y-%m-%d)
     git commit -m "chore(pricing-sync): DB + reports + auto catalog ${TODAY}"
-    git push origin HEAD:main
 else
     echo "No DB/report/auto-catalog changes to commit."
 fi
+
+# 7. Push. If main moved while we ran, rebase onto it and try again: anything
+# left unpushed is discarded by the reset at the start of the next run.
+for attempt in 1 2 3; do
+    if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+        exit 0
+    fi
+    if git push origin HEAD:main; then
+        exit 0
+    fi
+    echo "Push attempt ${attempt} failed; rebasing onto origin/main."
+    sleep $((attempt * 10))
+    git fetch origin
+    git rebase origin/main || { git rebase --abort; break; }
+done
+echo "ERROR: could not push this run's data." >&2
+exit 1
