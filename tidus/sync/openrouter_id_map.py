@@ -39,6 +39,8 @@ OPENROUTER_TO_TIDUS: dict[str, str] = {
     "deepseek/deepseek-v3":          "deepseek-v3",
     "deepseek/deepseek-v4":          "deepseek-v4",
     "deepseek/deepseek-v4.1-flash":  "deepseek-v4-1-flash",
+    "deepseek/deepseek-v4.1-flash-1214": "deepseek-v4-1-flash",
+    "deepseek/deepseek-v4-pro-0813": "deepseek-v4-pro",
     # xAI
     "x-ai/grok-4":                   "grok-4",
     "x-ai/grok-3":                   "grok-3",
@@ -47,6 +49,7 @@ OPENROUTER_TO_TIDUS: dict[str, str] = {
     "moonshotai/kimi-k2.5":          "kimi-k2.5",
     # Mistral
     "mistralai/mistral-large":       "mistral-large-3",
+    "mistralai/mistral-large-2512":  "mistral-large-3",
     "mistralai/mistral-large-4-0":   "mistral-large-4",
     "mistralai/mistral-medium":      "mistral-medium",
     "mistralai/mistral-small":       "mistral-small",

@@ -27,9 +27,18 @@ SYNC_MANAGED_FIELDS: frozenset[str] = frozenset({
 })
 
 
+# Price fields the sync does not refresh itself, so automatic entries need them too.
+LONG_PROMPT_FIELDS: frozenset[str] = frozenset({
+    "long_prompt_threshold",
+    "long_prompt_input_price",
+    "long_prompt_output_price",
+})
+
+
 def reconcile_curated_specs(
     specs: dict[str, ModelSpec],
     curated: dict[str, ModelSpec],
+    fields: frozenset[str] = frozenset(ModelSpec.model_fields) - SYNC_MANAGED_FIELDS,
 ) -> list[dict]:
     """Overwrite the non-sync fields of curated models in ``specs`` with their models.yaml values.
 
@@ -46,7 +55,7 @@ def reconcile_curated_specs(
             continue
         update = {}
         for name in ModelSpec.model_fields:
-            if name in SYNC_MANAGED_FIELDS:
+            if name not in fields:
                 continue
             new_value = getattr(curated_spec, name)
             old_value = getattr(spec, name)

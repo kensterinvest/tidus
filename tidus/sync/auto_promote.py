@@ -210,6 +210,26 @@ def _parse_pricing(meta: dict) -> tuple[float, float, float, float] | None:
     )
 
 
+def _parse_long_prompt(meta: dict) -> dict:
+    """Return the ModelSpec long-prompt fields, or {} if the price is flat.
+
+    OpenRouter lists a dearer rate for long prompts as an override with
+    ``min_prompt_tokens``. ModelSpec holds one step, so the first one is used.
+    """
+    steps = [
+        o for o in (meta.get("pricing") or {}).get("overrides") or []
+        if o.get("min_prompt_tokens") and o.get("prompt") and o.get("completion")
+    ]
+    if not steps:
+        return {}
+    step = min(steps, key=lambda o: int(o["min_prompt_tokens"]))
+    return {
+        "long_prompt_threshold": int(step["min_prompt_tokens"]),
+        "long_prompt_input_price": float(step["prompt"]) * 1000,
+        "long_prompt_output_price": float(step["completion"]) * 1000,
+    }
+
+
 def _build_spec(model: DiscoveredModel, prices: tuple[float, float, float, float]) -> ModelSpec:
     """Build the conservative ModelSpec for an auto-promoted discovery."""
     input_p, output_p, cache_r, cache_w = prices
@@ -224,7 +244,11 @@ def _build_spec(model: DiscoveredModel, prices: tuple[float, float, float, float
     # INVARIANT: route_id is set IFF the vendor has no native adapter (served via
     # OpenRouter). It is both the OpenRouter execution id and the marker the
     # routability flag gates on. Native vendors keep route_id=None.
-    route_id = model.vendor_id if model.vendor in _OPENROUTER_VENDORS else None
+    # gpt-oss is OpenAI's open-weight line: other hosts run it, OpenAI's API does not.
+    via_openrouter = (
+        model.vendor in _OPENROUTER_VENDORS or model.vendor_id.startswith("openai/gpt-oss-")
+    )
+    route_id = model.vendor_id if via_openrouter else None
 
     return ModelSpec.model_validate({
         "model_id":         model.model_id,
@@ -237,6 +261,7 @@ def _build_spec(model: DiscoveredModel, prices: tuple[float, float, float, float
         "output_price":     output_p,
         "cache_read_price": cache_r,
         "cache_write_price": cache_w,
+        **_parse_long_prompt(raw_meta),
         "tokenizer":        tokenizer,
         "latency_p50_ms":   1500,                    # placeholder; health probe will refine
         "capabilities":     _infer_capabilities(raw_meta, context_length),

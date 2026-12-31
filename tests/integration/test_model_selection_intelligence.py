@@ -389,8 +389,10 @@ class TestSavingsQuantification:
 
     # Real-world enterprise scenario mix
     SCENARIOS = [
-        # Simple chat → free local vs. claude-opus
-        _Scenario("simple_chat",      Complexity.simple,   Domain.chat,           500,  256, "claude-opus-4-6",  90.0),
+        # Simple chat → cheap mid-tier vs. claude-opus. Was 90% until Mistral shut
+        # down mistral-medium. Cheaper economy models exist, but the cost scale is
+        # set by the dearest candidate, so the tier term outweighs their price.
+        _Scenario("simple_chat",      Complexity.simple,   Domain.chat,           500,  256, "claude-opus-4-6",  80.0),
         # Simple code → cheap code model vs. gpt-5-codex
         _Scenario("simple_code",      Complexity.simple,   Domain.code,           800,  512, "gpt-5-codex",      80.0),
         # Moderate summarisation → mid vs. claude-opus

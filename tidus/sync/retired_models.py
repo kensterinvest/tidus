@@ -63,13 +63,33 @@ SHUTDOWN_DATES: dict[str, date] = {
     "google/gemini-2.5-flash-image": date(2027, 3, 15),
     # Mistral
     "mistralai/codestral-2508": date(2026, 12, 31),
-    "mistralai/mistral-large-2512": date(2027, 4, 30),
-    # DeepSeek. The name is temporarily answered by V4.1 Flash.
+    "mistralai/mistral-small-24b-instruct-2501": date(2025, 11, 30),
+    "mistralai/mistral-small-3.1-24b-instruct": date(2025, 11, 30),
+    "mistralai/pixtral-large-2502": date(2026, 5, 31),
+    "mistralai/mistral-small-3.2-24b-instruct": date(2026, 7, 31),
+    # DeepSeek serves V4.1 Flash and V4 Pro only. Older names are answered by
+    # V4.1 Flash or refused, whatever another host still runs.
+    "deepseek/deepseek-chat-v3-0324": date(2026, 7, 24),
+    "deepseek/deepseek-chat-v3.1": date(2026, 7, 24),
+    "deepseek/deepseek-r1-0528": date(2026, 7, 24),
+    "deepseek/deepseek-v3.1-terminus": date(2026, 7, 24),
+    "deepseek/deepseek-v3.2": date(2026, 7, 24),
+    "deepseek/deepseek-v3.2-exp": date(2026, 7, 24),
+    "deepseek/deepseek-v4-flash-0731": date(2026, 9, 10),
+    "deepseek/deepseek-v4.1-flash-1017": date(2026, 12, 14),
     "deepseek/deepseek-v4-flash-vision-exp": date(2026, 9, 10),
+    # Moonshot: every K2 model, "by the end of December 2026"
+    "moonshotai/kimi-k2.5": date(2027, 1, 1),
+    "moonshotai/kimi-k2.6": date(2027, 1, 1),
+    "moonshotai/kimi-k2.7-code": date(2027, 1, 1),
 }
 
 # Open only to organisations the vendor has verified.
-_RESTRICTED_PREFIXES = ("anthropic/claude-mythos-",)
+_RESTRICTED_PREFIXES = (
+    "anthropic/claude-mythos-",
+    "openai/gpt-5.6-cyber",
+    "openai/gpt-6.2-cyber",
+)
 
 
 def is_unavailable(or_id: str, on: date) -> bool:

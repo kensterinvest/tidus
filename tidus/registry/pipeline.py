@@ -44,7 +44,7 @@ from tidus.db.repositories.registry_repo import (
     get_revision_by_id,
 )
 from tidus.models.model_registry import ModelSpec
-from tidus.registry.reconcile import reconcile_curated_specs
+from tidus.registry.reconcile import LONG_PROMPT_FIELDS, reconcile_curated_specs
 from tidus.registry.validators import CanaryProbe, InvariantValidator, SchemaValidator
 from tidus.sync.pricing.base import PriceQuote, PricingSource
 from tidus.sync.pricing.consensus import ConsensusError, PriceConsensus
@@ -329,6 +329,7 @@ class RegistryPipeline:
                 ).list_all()
             }
             reconciled = reconcile_curated_specs(new_specs, curated_by_id)
+            reconciled += reconcile_curated_specs(new_specs, yaml_by_id, LONG_PROMPT_FIELDS)
             for model_id in sorted({r["model_id"] for r in reconciled}):
                 log.info(
                     "price_sync_curated_fields_reconciled",

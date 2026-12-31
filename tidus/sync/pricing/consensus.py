@@ -12,13 +12,15 @@ Algorithm (Modified Z-Score using Median Absolute Deviation):
     If only one source: accept but lower effective confidence by 0.2
     If all sources rejected: raise ConsensusError (systemic data issue)
 
-After outlier removal, the highest-confidence non-outlier quote wins.
+After outlier removal, a recently checked vendor price wins; otherwise the
+highest-confidence non-outlier quote does.
 """
 
 from __future__ import annotations
 
 import statistics
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+from datetime import timedelta
 
 import structlog
 
@@ -33,9 +35,11 @@ _SINGLE_SOURCE_CONFIDENCE_PENALTY = 0.2
 # ratio, and dock the winner's confidence so the distrust propagates downstream.
 _DEFAULT_TWO_SOURCE_RATIO_THRESHOLD = 2.0
 _TWO_SOURCE_DISAGREEMENT_PENALTY = 0.3
-# The hand-checked table. OpenRouter quotes the cheapest host it can route to,
-# which for a model Tidus calls directly can be far below the vendor's own price.
+# The hand-checked table. OpenRouter quotes a host it can route to, which for a
+# model Tidus calls directly is often not the vendor's own price. The table wins
+# while it is fresh; if nobody re-checks it, the live source takes over again.
 _VENDOR_VERIFIED_SOURCE = "hardcoded"
+_VENDOR_VERIFIED_MAX_AGE = timedelta(days=21)
 
 
 class ConsensusError(Exception):
@@ -192,13 +196,21 @@ class PriceConsensus:
                 non_outliers,
                 key=lambda q: (q.source_confidence, q.effective_date, q.retrieved_at),
             )
+            vendor = next(
+                (q for q in non_outliers if q.source_name == _VENDOR_VERIFIED_SOURCE), None
+            )
+            if vendor is not None and vendor is not winner:
+                fresh = vendor.retrieved_at.date() - vendor.effective_date <= _VENDOR_VERIFIED_MAX_AGE
+                # Too far apart to be a normal price move: keep the vendor's price
+                # whatever its age, until someone looks at the warning.
+                if fresh or model_id in flagged_disagreements:
+                    # A cache price the table does not list is unknown, not free.
+                    winner = replace(
+                        vendor,
+                        cache_read_price=vendor.cache_read_price or winner.cache_read_price,
+                        cache_write_price=vendor.cache_write_price or winner.cache_write_price,
+                    )
             if model_id in flagged_disagreements:
-                # Too far apart to be a normal price move: keep the price read
-                # from the vendor until someone looks at the warning.
-                winner = next(
-                    (q for q in non_outliers if q.source_name == _VENDOR_VERIFIED_SOURCE),
-                    winner,
-                )
                 winner = self._penalise_confidence(winner, _TWO_SOURCE_DISAGREEMENT_PENALTY)
             winners[model_id] = winner
             log.debug(

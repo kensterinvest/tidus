@@ -39,36 +39,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: gpt-6.2-cyber
-  display_name: '[auto-promoted] OpenAI: GPT-6.2 Cyber'
-  vendor: openai
-  tier: 3
-  max_context: 1050000
-  input_price: 0.04
-  output_price: 0.2
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_o200k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: intellect-4
   display_name: '[auto-promoted] Prime Intellect: INTELLECT-4'
   vendor: prime-intellect
@@ -124,37 +94,6 @@ models:
   deprecated: false
   fallbacks: []
   route_id: meta/muse-glimmer-1.5
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: deepseek-v4.1-flash-1214
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V4.1 Flash 1214'
-  vendor: deepseek
-  tier: 3
-  max_context: 1048576
-  input_price: 0.00015
-  output_price: 0.0006
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
   route_source: null
   last_price_check: '2026-12-31'
   last_health_check: null
@@ -467,36 +406,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: pixtral-large-2502
-  display_name: '[auto-promoted] Mistral: Pixtral Large 2502'
-  vendor: mistral
-  tier: 3
-  max_context: 128000
-  input_price: 0.002
-  output_price: 0.006
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: sentencepiece
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: gpt-6.2-astra-pro
   display_name: '[auto-promoted] OpenAI: GPT-6.2 Astra Pro'
   vendor: openai
@@ -506,9 +415,9 @@ models:
   output_price: 0.04
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.016
+  long_prompt_output_price: 0.060000000000000005
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -537,9 +446,9 @@ models:
   output_price: 0.01
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.004
+  long_prompt_output_price: 0.015000000000000001
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -835,37 +744,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: gpt-5.6-cyber
-  display_name: '[auto-promoted] OpenAI: GPT-5.6 Cyber'
-  vendor: openai
-  tier: 3
-  max_context: 400000
-  input_price: 0.0125
-  output_price: 0.075
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_o200k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: gpt-6.1-terra-pro
   display_name: '[auto-promoted] OpenAI: GPT-6.1 Terra Pro'
   vendor: openai
@@ -875,9 +753,9 @@ models:
   output_price: 0.005
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.002
+  long_prompt_output_price: 0.007500000000000001
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -922,37 +800,6 @@ models:
   deprecated: false
   fallbacks: []
   route_id: minimax/minimax-m3.1-flash
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: deepseek-v4.1-flash-1017
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V4.1 Flash 1017'
-  vendor: deepseek
-  tier: 3
-  max_context: 1048576
-  input_price: 4.0e-05
-  output_price: 0.0003
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
   route_source: null
   last_price_check: '2026-12-31'
   last_health_check: null
@@ -1180,9 +1027,9 @@ models:
   output_price: 0.01
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.004
+  long_prompt_output_price: 0.015000000000000001
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -1211,9 +1058,9 @@ models:
   output_price: 0.01
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.004
+  long_prompt_output_price: 0.015000000000000001
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -1364,9 +1211,9 @@ models:
   output_price: 0.0005
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.00019999999999999998
+  long_prompt_output_price: 0.00075
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -1395,9 +1242,9 @@ models:
   output_price: 0.01
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.004
+  long_prompt_output_price: 0.015000000000000001
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -1426,9 +1273,9 @@ models:
   output_price: 0.01
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.004
+  long_prompt_output_price: 0.015000000000000001
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -1612,9 +1459,9 @@ models:
   output_price: 0.030000000000000002
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.01
+  long_prompt_output_price: 0.045000000000000005
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -1674,9 +1521,9 @@ models:
   output_price: 0.05
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.02
+  long_prompt_output_price: 0.075
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -1705,9 +1552,9 @@ models:
   output_price: 0.05
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.02
+  long_prompt_output_price: 0.075
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -2058,36 +1905,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: deepseek-v4-pro-0813
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V4 Pro 0813'
-  vendor: deepseek
-  tier: 3
-  max_context: 1048576
-  input_price: 0.00132
-  output_price: 0.00396
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: nemotron-3.5-lightning
   display_name: '[auto-promoted] NVIDIA: Nemotron 3.5 Lightning'
   vendor: nvidia
@@ -2240,36 +2057,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: deepseek-v4-flash-0731
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V4 Flash 0731'
-  vendor: deepseek
-  tier: 3
-  max_context: 1048576
-  input_price: 5.9999999999999995e-05
-  output_price: 0.00017999999999999998
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: qwen3.7-flash
   display_name: '[auto-promoted] Qwen: Qwen3.7 Flash'
   vendor: qwen
@@ -2279,9 +2066,9 @@ models:
   output_price: 0.00013
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 32000
+  long_prompt_input_price: 9.999999999999999e-05
+  long_prompt_output_price: 0.00039999999999999996
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -2372,9 +2159,9 @@ models:
   output_price: 0.0012
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.00039999999999999996
+  long_prompt_output_price: 0.0018
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -2403,9 +2190,9 @@ models:
   output_price: 0.0012
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.00039999999999999996
+  long_prompt_output_price: 0.0018
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -2434,9 +2221,9 @@ models:
   output_price: 0.012
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.004
+  long_prompt_output_price: 0.018000000000000002
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -2465,9 +2252,9 @@ models:
   output_price: 0.012
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.004
+  long_prompt_output_price: 0.018000000000000002
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -2496,9 +2283,9 @@ models:
   output_price: 0.030000000000000002
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.01
+  long_prompt_output_price: 0.045000000000000005
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -2527,9 +2314,9 @@ models:
   output_price: 0.033
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.011
+  long_prompt_output_price: 0.049499999999999995
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -2589,9 +2376,9 @@ models:
   output_price: 0.030000000000000002
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.01
+  long_prompt_output_price: 0.045000000000000005
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -2771,9 +2558,9 @@ models:
   output_price: 0.00128
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 256000
+  long_prompt_input_price: 0.0009599999999999999
+  long_prompt_output_price: 0.0038399999999999997
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -2926,9 +2713,9 @@ models:
   output_price: 0.0018
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 256000
+  long_prompt_input_price: 0.000375
+  long_prompt_output_price: 0.0022500000000000003
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -2957,9 +2744,9 @@ models:
   output_price: 0.0011250000000000001
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 256000
+  long_prompt_input_price: 0.00075
+  long_prompt_output_price: 0.003
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -3173,9 +2960,9 @@ models:
   output_price: 0.00195
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 256000
+  long_prompt_input_price: 0.0013
+  long_prompt_output_price: 0.0039
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -3235,9 +3022,9 @@ models:
   output_price: 0.0025
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 200000
+  long_prompt_input_price: 0.0025
+  long_prompt_output_price: 0.005
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -3266,9 +3053,9 @@ models:
   output_price: 0.0025
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 200000
+  long_prompt_input_price: 0.0025
+  long_prompt_output_price: 0.005
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -3479,9 +3266,9 @@ models:
   output_price: 0.002
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 128000
+  long_prompt_input_price: 0.0005
+  long_prompt_output_price: 0.004
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -3541,9 +3328,9 @@ models:
   output_price: 0.18000000000000002
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.060000000000000005
+  long_prompt_output_price: 0.27
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -3572,9 +3359,9 @@ models:
   output_price: 0.015000000000000001
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.005
+  long_prompt_output_price: 0.022500000000000003
   tokenizer: tiktoken_o200k
   latency_p50_ms: 1500
   capabilities:
@@ -3603,9 +3390,9 @@ models:
   output_price: 0.00039999999999999996
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 128000
+  long_prompt_input_price: 0.00019999999999999998
+  long_prompt_output_price: 0.0007999999999999999
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -3789,9 +3576,9 @@ models:
   output_price: 0.0015600000000000002
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 256000
+  long_prompt_input_price: 0.000325
+  long_prompt_output_price: 0.00195
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -4325,66 +4112,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: mistral-large-2512
-  display_name: '[auto-promoted] Mistral: Mistral Large 3 2512'
-  vendor: mistral
-  tier: 3
-  max_context: 262144
-  input_price: 0.0005
-  output_price: 0.0015
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: sentencepiece
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  - long_context
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: deepseek-v3.2
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V3.2'
-  vendor: deepseek
-  tier: 3
-  max_context: 163840
-  input_price: 0.00026
-  output_price: 0.00038
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: gpt-5.1
   display_name: '[auto-promoted] OpenAI: GPT-5.1'
   vendor: openai
@@ -4499,7 +4226,7 @@ models:
   enabled: true
   deprecated: false
   fallbacks: []
-  route_id: null
+  route_id: openai/gpt-oss-safeguard-20b
   route_source: null
   last_price_check: '2026-12-31'
   last_health_check: null
@@ -4628,35 +4355,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: deepseek-v3.2-exp
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V3.2 Exp'
-  vendor: deepseek
-  tier: 3
-  max_context: 163840
-  input_price: 0.00027
-  output_price: 0.00041
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: qwen3-vl-235b-a22b-instruct
   display_name: '[auto-promoted] Qwen: Qwen3 VL 235B A22B Instruct'
   vendor: qwen
@@ -4688,35 +4386,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: deepseek-v3.1-terminus
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V3.1 Terminus'
-  vendor: deepseek
-  tier: 3
-  max_context: 163840
-  input_price: 0.00027
-  output_price: 0.001
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: qwen3-coder-flash
   display_name: '[auto-promoted] Qwen: Qwen3 Coder Flash'
   vendor: qwen
@@ -4726,9 +4395,9 @@ models:
   output_price: 0.000975
   cache_read_price: 0.0
   cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
+  long_prompt_threshold: 32000
+  long_prompt_input_price: 0.000325
+  long_prompt_output_price: 0.001625
   tokenizer: tiktoken_cl100k
   latency_p50_ms: 1500
   capabilities:
@@ -4777,35 +4446,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: deepseek-chat-v3.1
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V3.1'
-  vendor: deepseek
-  tier: 3
-  max_context: 163840
-  input_price: 0.00025
-  output_price: 0.00095
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: gpt-oss-20b
   display_name: '[auto-promoted] OpenAI: gpt-oss-20b'
   vendor: openai
@@ -4828,7 +4468,7 @@ models:
   enabled: true
   deprecated: false
   fallbacks: []
-  route_id: null
+  route_id: openai/gpt-oss-20b
   route_source: null
   last_price_check: '2026-12-31'
   last_health_check: null
@@ -5045,65 +4685,6 @@ models:
   released_at: null
   retired_at: null
   retirement_reason: null
-- model_id: mistral-small-3.2-24b-instruct
-  display_name: '[auto-promoted] Mistral: Mistral Small 3.2 24B'
-  vendor: mistral
-  tier: 3
-  max_context: 131072
-  input_price: 7.5e-05
-  output_price: 0.00019999999999999998
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: sentencepiece
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: deepseek-r1-0528
-  display_name: '[auto-promoted] DeepSeek: R1 0528'
-  vendor: deepseek
-  tier: 3
-  max_context: 163840
-  input_price: 0.0005
-  output_price: 0.00215
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
 - model_id: llama-guard-4-12b
   display_name: '[auto-promoted] Meta: Llama Guard 4 12B'
   vendor: meta
@@ -5277,65 +4858,6 @@ models:
   deprecated: false
   fallbacks: []
   route_id: meta-llama/llama-4-scout
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: deepseek-chat-v3-0324
-  display_name: '[auto-promoted] DeepSeek: DeepSeek V3 0324'
-  vendor: deepseek
-  tier: 3
-  max_context: 163840
-  input_price: 0.00025
-  output_price: 0.001
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: tiktoken_cl100k
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: mistral-small-3.1-24b-instruct
-  display_name: '[auto-promoted] Mistral: Mistral Small 3.1 24B'
-  vendor: mistral
-  tier: 3
-  max_context: 128000
-  input_price: 0.000351
-  output_price: 0.0005549999999999999
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: sentencepiece
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  - multimodal
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
   route_source: null
   last_price_check: '2026-12-31'
   last_health_check: null
@@ -5574,35 +5096,6 @@ models:
   deprecated: false
   fallbacks: []
   route_id: qwen/qwen2.5-vl-72b-instruct
-  route_source: null
-  last_price_check: '2026-12-31'
-  last_health_check: null
-  released_at: null
-  retired_at: null
-  retirement_reason: null
-- model_id: mistral-small-24b-instruct-2501
-  display_name: '[auto-promoted] Mistral: Mistral Small 3'
-  vendor: mistral
-  tier: 3
-  max_context: 32768
-  input_price: 4.9999999999999996e-05
-  output_price: 8.0e-05
-  cache_read_price: 0.0
-  cache_write_price: 0.0
-  long_prompt_threshold: null
-  long_prompt_input_price: null
-  long_prompt_output_price: null
-  tokenizer: sentencepiece
-  latency_p50_ms: 1500
-  capabilities:
-  - chat
-  min_complexity: simple
-  max_complexity: moderate
-  is_local: false
-  enabled: true
-  deprecated: false
-  fallbacks: []
-  route_id: null
   route_source: null
   last_price_check: '2026-12-31'
   last_health_check: null

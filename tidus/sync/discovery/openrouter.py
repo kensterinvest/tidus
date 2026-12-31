@@ -158,6 +158,7 @@ class OpenRouterDiscoverySource(DiscoverySource):
                 "pricing": {
                     "prompt":     pricing.get("prompt"),
                     "completion": pricing.get("completion"),
+                    "overrides":  pricing.get("overrides") or [],
                 },
             }
 

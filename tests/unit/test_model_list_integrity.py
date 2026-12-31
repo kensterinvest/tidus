@@ -24,6 +24,7 @@ from tidus.sync.openrouter_id_map import (
     canonical_from_openrouter,
     is_repriced_variant,
 )
+from tidus.sync.pricing.hardcoded_source import _KNOWN_PRICES
 from tidus.sync.retired_models import is_unavailable
 
 _CONFIG = Path(__file__).resolve().parents[2] / "config"
@@ -120,7 +121,9 @@ async def test_repriced_variants_are_not_promoted(tmp_path, vendor_id, vendor):
     assert result.skipped_variant == 1
 
 
-@pytest.mark.parametrize("vendor_id", ["anthropic/claude-mythos-5.2", "openai/gpt-5-mini"])
+@pytest.mark.parametrize("vendor_id",
+    ["anthropic/claude-mythos-5.2", "openai/gpt-5-mini", "openai/gpt-6.2-cyber", "deepseek/deepseek-v3.2"],
+)
 async def test_models_the_vendor_does_not_offer_are_not_promoted(tmp_path, vendor_id):
     result = await AutoPromoter(auto_yaml_path=tmp_path / "a.yaml").run(
         discovered=[_disc(vendor_id, vendor_id.split("/")[0])], hand_curated_ids=set()
@@ -139,3 +142,44 @@ def test_shipped_list_passes_the_checks_the_sync_applies():
     models = _all_models()
     assert SchemaValidator().validate(models) == []
     assert InvariantValidator().validate([ModelSpec.model_validate(m) for m in models]) == []
+
+
+def test_vendor_price_table_covers_exactly_the_models_called_directly():
+    """OpenRouter sets the price of what it serves; the table sets the rest."""
+    curated = {m["model_id"]: m for m in _load("models.yaml") if m.get("enabled", True)}
+    routed = {k for k, m in curated.items() if m.get("route_id")}
+    direct = {k for k, m in curated.items() if not m.get("route_id") and not m.get("is_local")}
+    assert routed & set(_KNOWN_PRICES) == set()
+    assert direct - set(_KNOWN_PRICES) == set()
+
+
+def test_shipped_prices_match_the_vendor_price_table():
+    wrong = {
+        m["model_id"]: (m["input_price"], m["output_price"])
+        for m in _load("models.yaml")
+        if m.get("enabled", True) and (p := _KNOWN_PRICES.get(m["model_id"]))
+        and (m["input_price"], m["output_price"]) != pytest.approx((p["input"], p["output"]))
+    }
+    assert wrong == {}
+
+
+async def test_open_weight_openai_models_are_routed_through_openrouter(tmp_path):
+    result = await AutoPromoter(auto_yaml_path=tmp_path / "a.yaml").run(
+        discovered=[_disc("openai/gpt-oss-20b", "openai")], hand_curated_ids=set()
+    )
+    assert result.promoted[0].route_id == "openai/gpt-oss-20b"
+
+
+async def test_long_prompt_price_is_kept_for_automatic_entries(tmp_path):
+    row = _disc("openai/gpt-9", "openai")
+    row.raw_metadata["pricing"]["overrides"] = [
+        {"utc_days": ["saturday"], "prompt": "0.0000001", "completion": "0.0000001"},
+        {"min_prompt_tokens": 272000, "prompt": "0.000002", "completion": "0.000003"},
+    ]
+    result = await AutoPromoter(auto_yaml_path=tmp_path / "a.yaml").run(
+        discovered=[row], hand_curated_ids=set()
+    )
+    (spec,) = result.promoted
+    assert spec.long_prompt_threshold == 272000
+    assert spec.long_prompt_input_price == pytest.approx(0.002)
+    assert spec.long_prompt_output_price == pytest.approx(0.003)
