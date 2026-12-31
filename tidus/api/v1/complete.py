@@ -434,10 +434,7 @@ async def complete(
 
     # Deduct actual cost from budget — adjusts the prior reservation by the
     # difference (actual - estimated) so the counter ends at actual cost.
-    actual_cost = (
-        response.input_tokens / 1000 * spec.input_price
-        + response.output_tokens / 1000 * spec.output_price
-    )
+    actual_cost = spec.estimate_cost(response.input_tokens, response.output_tokens)
     reserved = estimated_cost if estimated_cost > 0 else None
     await enforcer.deduct(
         effective_team_id, req.workflow_id, actual_cost, reserved_usd=reserved,

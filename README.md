@@ -2,7 +2,7 @@
 
 > **The AI system that governs all AIs.**
 
-Tidus is a vendor-agnostic, enterprise-grade, cost-aware AI model router and governance system. Every AI request in your organisation passes through Tidus before reaching any model or AI service. Tidus selects the **cheapest model capable of doing the job**, enforces team and workflow budgets, prevents runaway multi-agent loops, and gives you full visibility into your AI spend.
+Tidus is a vendor-agnostic, enterprise-grade, cost-aware AI model router and governance system. Every AI request in your organisation passes through Tidus before reaching any model or AI service. Tidus selects the **cheapest model capable of doing the job**, enforces team and workflow budgets, limits agent depth and per-step token usage, and gives you full visibility into your AI spend.
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
@@ -28,8 +28,8 @@ Most AI systems default every request to the most powerful (most expensive) mode
 |--------|-------------|--------|
 | **1. Tiered Model Strategy** | Routes to the cheapest capable tier — local models for filtering/routing, mid-tier for summarisation/extraction, premium only for reasoning/compliance | ✅ Live |
 | **2. Router Agent Intelligence** | Decides model, local vs. cloud, multi-agent need, and budget feasibility before any compute runs | ✅ Live |
-| **3. Response Caching** | Exact-match and semantic caching — identical or near-identical queries pay once; 30–50% additional reduction | ✅ Live (Phase 4) |
-| **4. Agent Autonomy Limits** | Max depth, agents, tokens-per-step, retries, and reflection loops — prevents runaway compute | ✅ Live (depth, tokens, retries) |
+| **3. Response Caching** | Exact-match caching — identical queries pay once; 30–50% additional reduction (semantic caching is scaffolded but not yet wired into the request path) | ✅ Live (exact-match) |
+| **4. Agent Autonomy Limits** | Enforced pre-execution: max agent depth and max tokens-per-step. (`max_retries_per_task` and `max_parallel_sessions_per_team` are defined in policy but not yet enforced; there is no loop-detection beyond the depth cap) | ✅ Live (depth, tokens) |
 | **5. Vendor-Agnostic Architecture** | Pluggable adapters + MCP server — swap vendors without rewriting your system | ✅ Live (8 adapters + MCP) |
 
 ### Cost Impact — 500 users × 200 requests/day
@@ -150,7 +150,7 @@ See [docs/quickstart.md](docs/quickstart.md) for the full guide including `/api/
 ## Supported Models — 250+ models across 17 vendors
 
 **Catalog composition:**
-- **88 hand-curated, vendor-verified** entries — the routing-critical baseline, prices manually confirmed against official vendor pricing pages.
+- **90 hand-curated, vendor-verified** entries — the routing-critical baseline, prices manually confirmed against official vendor pricing pages.
 - **170+ auto-promoted** entries — newly discovered models from OpenRouter that pass the rule-based filters (known vendor, both prices > 0, not a pre-GA variant) plus the AI verification gate (Claude confirms the model exists and the price is plausible) before entering the routing catalog. Each sync re-confirms every entry against the live OpenRouter catalog, so the auto-promoted set self-prunes when vendors retire a model. Auto-promoted entries are conservative (tier-3, capabilities derived from metadata) — they become selectable for simple/moderate tasks; high-tier routing is reserved for hand-curated entries.
 
 **Synced twice weekly** (Sun + Wed 02:00 UTC) via a systemd timer on the production VPS (`tidus-sync.timer`; the GitHub Actions workflow is retained as a `workflow_dispatch` emergency fallback). Live OpenRouter feed + hardcoded baseline + AI verification, all merged through MAD-based consensus before a new revision activates. Each issue is delivered by email and/or Telegram. See [docs/pricing-sync.md](docs/pricing-sync.md) for the pipeline.

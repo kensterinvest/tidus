@@ -44,6 +44,7 @@ from tidus.db.repositories.registry_repo import (
     get_revision_by_id,
 )
 from tidus.models.model_registry import ModelSpec
+from tidus.registry.reconcile import reconcile_curated_specs
 from tidus.registry.validators import CanaryProbe, InvariantValidator, SchemaValidator
 from tidus.sync.pricing.base import PriceQuote, PricingSource
 from tidus.sync.pricing.consensus import ConsensusError, PriceConsensus
@@ -74,6 +75,10 @@ class PipelineResult:
     # Surfaced in the magazine's "AI Verifier" section so operators can see
     # which real moves (if any) Claude blocked.
     ai_rejected: list[dict] = field(default_factory=list)
+    # Curated (models.yaml) values that replaced drifted database values in this
+    # revision. Each entry: {model_id, field, old_value, new_value}. Kept apart
+    # from `changes`, which holds price moves only.
+    reconciled: list[dict] = field(default_factory=list)
 
 
 @dataclass
@@ -300,6 +305,26 @@ class RegistryPipeline:
                     reason="removed_from_yaml",
                 )
 
+            # ── Reconcile curated models with models.yaml ─────────────────────
+            # Each revision is built from the previous one, so a model keeps
+            # whatever spec first entered the database. A model auto-promoted
+            # before it was curated kept the auto-promote defaults, and later
+            # models.yaml edits never reached routing. models.yaml now wins for
+            # every field the sync doesn't manage (tidus/registry/reconcile.py).
+            curated_by_id = {
+                s.model_id: s
+                for s in ModelRegistry.load(
+                    get_settings().models_config_path, auto_path=None
+                ).list_all()
+            }
+            reconciled = reconcile_curated_specs(new_specs, curated_by_id)
+            for model_id in sorted({r["model_id"] for r in reconciled}):
+                log.info(
+                    "price_sync_curated_fields_reconciled",
+                    model_id=model_id,
+                    fields=[r["field"] for r in reconciled if r["model_id"] == model_id],
+                )
+
             # Overlay released_at from YAML for any model missing it in the DB spec.
             # Runs silently whenever a new revision is being created (does not add change records).
             for model_id in list(new_specs.keys()):
@@ -373,7 +398,7 @@ class RegistryPipeline:
                             if (c["model_id"], c.get("field", "")) not in rejected_keys
                         ]
 
-            if not changes:
+            if not changes and not reconciled:
                 log.info("price_sync_no_changes", ai_rejected=len(ai_rejected))
                 return None
 
@@ -463,6 +488,7 @@ class RegistryPipeline:
                 single_source_models=single_source_models,
                 ingestion_run_ids=ingestion_run_ids,
                 ai_rejected=ai_rejected,
+                reconciled=reconciled,
             )
 
         finally:

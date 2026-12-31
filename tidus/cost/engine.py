@@ -54,10 +54,7 @@ class CostEngine:
         buffered_input = int(raw_input * (1.0 + self._buffer_pct))
         buffered_output = int(raw_output * (1.0 + self._buffer_pct))
 
-        cost_usd = (
-            buffered_input / 1000.0 * model.input_price
-            + buffered_output / 1000.0 * model.output_price
-        )
+        cost_usd = model.estimate_cost(buffered_input, buffered_output)
 
         return CostEstimate(
             model_id=model.model_id,
@@ -86,10 +83,7 @@ class CostEngine:
         buffered_input = int(input_tokens * (1.0 + self._buffer_pct))
         buffered_output = int(output_tokens * (1.0 + self._buffer_pct))
 
-        cost_usd = (
-            buffered_input / 1000.0 * model.input_price
-            + buffered_output / 1000.0 * model.output_price
-        )
+        cost_usd = model.estimate_cost(buffered_input, buffered_output)
 
         return CostEstimate(
             model_id=model.model_id,

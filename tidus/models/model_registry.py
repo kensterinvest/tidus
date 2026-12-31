@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class ModelTier(int, Enum):
@@ -70,6 +70,12 @@ class ModelSpec(BaseModel):
     cache_read_price: float = Field(0.0, ge=0.0, description="USD per 1K cache-read tokens (0.0 if unsupported)")
     cache_write_price: float = Field(0.0, ge=0.0, description="USD per 1K cache-write tokens (0.0 if unsupported)")
 
+    # Some vendors charge a higher rate for the WHOLE request once the prompt
+    # exceeds a threshold (e.g. Claude Haiku 5.5 above 100K tokens).
+    long_prompt_threshold: int | None = Field(None, gt=0, description="Input tokens above which long-prompt prices apply")
+    long_prompt_input_price: float | None = Field(None, ge=0.0, description="USD per 1K input tokens above the threshold")
+    long_prompt_output_price: float | None = Field(None, ge=0.0, description="USD per 1K output tokens above the threshold")
+
     tokenizer: TokenizerType
     latency_p50_ms: int = Field(1000, gt=0, description="Baseline median latency; updated by health probe")
 
@@ -112,10 +118,20 @@ class ModelSpec(BaseModel):
     retired_at: datetime | None = Field(None, description="Set when model is retired; excluded from routing")
     retirement_reason: str | None = Field(None, description="Human-readable reason for retirement")
 
+    @model_validator(mode="after")
+    def _long_prompt_fields_together(self) -> "ModelSpec":
+        fields = (self.long_prompt_threshold, self.long_prompt_input_price, self.long_prompt_output_price)
+        if any(f is None for f in fields) and any(f is not None for f in fields):
+            raise ValueError("long_prompt_threshold and both long_prompt prices must be set together")
+        return self
+
     @property
     def is_free(self) -> bool:
         return self.input_price == 0.0 and self.output_price == 0.0
 
     def estimate_cost(self, input_tokens: int, output_tokens: int) -> float:
-        """Quick cost estimate without safety buffer."""
-        return (input_tokens / 1000 * self.input_price) + (output_tokens / 1000 * self.output_price)
+        """Cost in USD for these token counts, without a safety buffer."""
+        input_price, output_price = self.input_price, self.output_price
+        if self.long_prompt_threshold is not None and input_tokens > self.long_prompt_threshold:
+            input_price, output_price = self.long_prompt_input_price, self.long_prompt_output_price
+        return (input_tokens / 1000 * input_price) + (output_tokens / 1000 * output_price)

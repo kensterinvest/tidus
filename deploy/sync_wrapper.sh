@@ -5,14 +5,15 @@
 #
 # Steps:
 #   1. flock against concurrent runs and against web-service writes.
-#   2. Preserve any subscribers added since the last sync (the web service
-#      writes config/subscribers.yaml directly; git reset --hard would
-#      otherwise wipe them).
+#   2. Back up config/subscribers.yaml. It is the live subscriber list (the web
+#      service writes it on every sign-up) and it is gitignored: it holds email
+#      addresses and this repo is public, so it must never be committed. The
+#      first reset that crosses the commit which stopped tracking it deletes the
+#      working-tree copy, so keep a backup across the reset regardless.
 #   3. git fetch + reset --hard origin/main so we run the latest pipeline.
-#   4. Restore preserved subscribers.
+#   4. Restore the subscriber list if the reset removed it.
 #   5. Run scripts/weekly_full_sync.py.
-#   6. Commit + push tidus.db, reports/, config/models.auto.yaml, and
-#      config/subscribers.yaml back to GitHub.
+#   6. Commit + push tidus.db, reports/ and config/models.auto.yaml back to GitHub.
 
 set -euo pipefail
 
@@ -39,21 +40,23 @@ cd "$TIDUS_DIR"
 # address like "Tidus Reports <onboarding@resend.dev>") would be parsed as
 # redirection by bash.
 
-# 1. Preserve local subscriber writes
-if git status --porcelain "$SUB_FILE_REL" | grep -q .; then
-    cp "$SUB_FILE_REL" "$SUB_STAGED"
-    HAVE_LOCAL_SUB=1
+# 1. Back up the live subscriber list (see header).
+if [ -f "$SUB_FILE_REL" ]; then
+    cp -p "$SUB_FILE_REL" "$SUB_STAGED"
+    HAVE_SUB_BACKUP=1
 fi
 
 # 2. Pull latest code
 git fetch origin
 git reset --hard origin/main
 
-# 3. Restore preserved subscribers (web service is the only mutator and
-# add_subscriber() preserves all existing entries before writing, so the
-# staged file is a strict superset of the on-main file).
-if [ -n "${HAVE_LOCAL_SUB:-}" ]; then
-    cp "$SUB_STAGED" "$SUB_FILE_REL"
+# 3. Restore the subscriber list only if the reset removed it, so a sign-up
+# written while the reset ran is never overwritten by the older backup.
+if [ -n "${HAVE_SUB_BACKUP:-}" ]; then
+    if [ ! -f "$SUB_FILE_REL" ]; then
+        cp -p "$SUB_STAGED" "$SUB_FILE_REL"
+        echo "Restored $SUB_FILE_REL after git reset removed it."
+    fi
     rm -f "$SUB_STAGED"
 fi
 
@@ -64,12 +67,12 @@ uv sync --frozen
 export TIDUS_CANARY_SAMPLE_SIZE=0
 uv run python scripts/weekly_full_sync.py
 
-# 6. Commit + push
-git add tidus.db reports/ config/models.auto.yaml "$SUB_FILE_REL" 2>/dev/null || true
+# 6. Commit + push (never the subscriber list — see header)
+git add tidus.db reports/ config/models.auto.yaml 2>/dev/null || true
 if ! git diff --cached --quiet; then
     TODAY=$(date -u +%Y-%m-%d)
-    git commit -m "chore(pricing-sync): DB + reports + auto catalog + subscribers ${TODAY}"
+    git commit -m "chore(pricing-sync): DB + reports + auto catalog ${TODAY}"
     git push origin HEAD:main
 else
-    echo "No DB/report/auto-catalog/subscriber changes to commit."
+    echo "No DB/report/auto-catalog changes to commit."
 fi

@@ -1705,6 +1705,30 @@ models:
   last_price_check: '2026-10-11'
   last_health_check: null
   released_at: '2026-09-01'
+- model_id: claude-opus-5-6
+  vendor: anthropic
+  tier: 1
+  max_context: 1000000
+  input_price: 0.004
+  output_price: 0.02
+  tokenizer: anthropic
+  latency_p50_ms: 2500
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  min_complexity: complex
+  max_complexity: critical
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - claude-opus-5-5
+  - claude-sonnet-5-6
+  last_price_check: '2026-12-27'
+  last_health_check: null
+  released_at: '2026-12-21'
 - model_id: claude-sonnet-5-5
   vendor: anthropic
   tier: 2
@@ -1731,12 +1755,41 @@ models:
   last_price_check: '2026-10-11'
   last_health_check: null
   released_at: '2026-09-01'
+- model_id: claude-sonnet-5-6
+  vendor: anthropic
+  tier: 2
+  max_context: 1000000
+  input_price: 0.002
+  output_price: 0.01
+  tokenizer: anthropic
+  latency_p50_ms: 1000
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - extraction
+  - summarization
+  - agents
+  min_complexity: simple
+  max_complexity: complex
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - claude-sonnet-5-5
+  - claude-haiku-5-5
+  last_price_check: '2026-12-27'
+  last_health_check: null
+  released_at: '2026-12-21'
 - model_id: claude-haiku-5-5
   vendor: anthropic
   tier: 3
   max_context: 200000
   input_price: 0.0001
   output_price: 0.0005
+  long_prompt_threshold: 100000
+  long_prompt_input_price: 0.0005
+  long_prompt_output_price: 0.0025
   tokenizer: anthropic
   latency_p50_ms: 250
   capabilities:
@@ -1820,8 +1873,8 @@ models:
   min_complexity: complex
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - claude-opus-4-6
   - claude-sonnet-4-6
@@ -1845,8 +1898,8 @@ models:
   min_complexity: simple
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - claude-sonnet-4-6
   - claude-haiku-4-5

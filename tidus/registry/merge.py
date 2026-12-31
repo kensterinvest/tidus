@@ -82,6 +82,9 @@ def merge_spec(
             updates["output_price"] = base.output_price * mult
             updates["cache_read_price"] = base.cache_read_price * mult
             updates["cache_write_price"] = base.cache_write_price * mult
+            if base.long_prompt_threshold is not None:
+                updates["long_prompt_input_price"] = base.long_prompt_input_price * mult
+                updates["long_prompt_output_price"] = base.long_prompt_output_price * mult
 
     # Priority 5: latency from fresh telemetry
     if (

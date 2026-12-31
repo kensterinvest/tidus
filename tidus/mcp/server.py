@@ -143,10 +143,7 @@ async def _handle_complete(args: dict) -> str:
     except Exception as exc:
         return json.dumps({"error": f"Adapter error: {exc}"})
 
-    actual_cost = (
-        response.input_tokens / 1000 * spec.input_price
-        + response.output_tokens / 1000 * spec.output_price
-    )
+    actual_cost = spec.estimate_cost(response.input_tokens, response.output_tokens)
     await enforcer.deduct(task.team_id, None, actual_cost)
 
     return json.dumps({

@@ -168,6 +168,18 @@ def test_price_multiplier_fractional(base_spec):
     assert result.output_price == pytest.approx(7.5)
 
 
+def test_price_multiplier_scales_long_prompt_prices(base_spec):
+    spec = base_spec.model_copy(update={
+        "long_prompt_threshold": 100_000,
+        "long_prompt_input_price": 25.0,
+        "long_prompt_output_price": 75.0,
+    })
+    override = make_override("price_multiplier", {"multiplier": 0.5}, model_id="gpt-4o")
+    result = merge_spec(spec, [override], None)
+    assert result.long_prompt_input_price == pytest.approx(12.5)
+    assert result.long_prompt_output_price == pytest.approx(37.5)
+
+
 # ── Priority 5: telemetry latency ────────────────────────────────────────────
 
 def test_fresh_telemetry_latency_applied(base_spec):
