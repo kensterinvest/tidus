@@ -15,8 +15,8 @@ models:
   min_complexity: complex
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gpt-4.1
   - claude-sonnet-4-6
@@ -39,8 +39,8 @@ models:
   min_complexity: moderate
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gpt-4.1
   - claude-sonnet-4-6
@@ -66,7 +66,7 @@ models:
   max_complexity: critical
   is_local: false
   enabled: true
-  deprecated: false
+  deprecated: true
   fallbacks:
   - gpt-4.1-mini
   - claude-haiku-4-5
@@ -91,7 +91,7 @@ models:
   max_complexity: moderate
   is_local: false
   enabled: true
-  deprecated: false
+  deprecated: true
   fallbacks:
   - gpt-4.1-nano
   - gpt-4o-mini
@@ -113,8 +113,8 @@ models:
   min_complexity: simple
   max_complexity: simple
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - llama4-scout-ollama
   - phi-4-ollama
@@ -139,7 +139,7 @@ models:
   max_complexity: complex
   is_local: false
   enabled: true
-  deprecated: false
+  deprecated: true
   fallbacks:
   - gpt-4.1-mini
   - claude-haiku-4-5
@@ -163,7 +163,7 @@ models:
   max_complexity: moderate
   is_local: false
   enabled: true
-  deprecated: false
+  deprecated: true
   fallbacks:
   - gpt-4.1-nano
   - claude-haiku-4-5
@@ -209,8 +209,8 @@ models:
   min_complexity: complex
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - o3
   - claude-sonnet-4-6
@@ -231,8 +231,8 @@ models:
   min_complexity: simple
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gpt-4o-mini
   - mistral-small
@@ -413,8 +413,8 @@ models:
   min_complexity: moderate
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gemini-2.5-flash
   - claude-sonnet-4-6
@@ -439,8 +439,8 @@ models:
   min_complexity: simple
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gemini-3.1-flash
   - gpt-4o-mini
@@ -464,8 +464,8 @@ models:
   min_complexity: simple
   max_complexity: moderate
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gemini-2.5-flash
   - gpt-4o-mini
@@ -485,8 +485,8 @@ models:
   - classification
   min_complexity: simple
   max_complexity: simple
-  is_local: true
-  enabled: true
+  is_local: false
+  enabled: false
   deprecated: false
   fallbacks: []
   last_price_check: '2026-04-17'
@@ -509,7 +509,7 @@ models:
   max_complexity: complex
   is_local: false
   enabled: true
-  deprecated: false
+  deprecated: true
   fallbacks:
   - mistral-small
   - gpt-4o-mini
@@ -579,8 +579,8 @@ models:
   min_complexity: simple
   max_complexity: simple
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - llama4-scout-ollama
   - phi-4-ollama
@@ -599,8 +599,8 @@ models:
   min_complexity: simple
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gpt-4.1
   - claude-sonnet-4-6
@@ -621,8 +621,8 @@ models:
   min_complexity: simple
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - codestral
   - deepseek-v3
@@ -642,8 +642,8 @@ models:
   min_complexity: simple
   max_complexity: moderate
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - mistral-nemo
   - gpt-4o-mini
@@ -665,8 +665,8 @@ models:
   min_complexity: complex
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - deepseek-v3
   - claude-sonnet-4-6
@@ -689,8 +689,8 @@ models:
   min_complexity: simple
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - mistral-medium
   - gpt-4o-mini
@@ -762,8 +762,8 @@ models:
   min_complexity: moderate
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - grok-3
   - claude-sonnet-4-6
@@ -811,8 +811,8 @@ models:
   min_complexity: complex
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gpt-4.1
   - claude-sonnet-4-6
@@ -862,8 +862,8 @@ models:
   min_complexity: moderate
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gemini-2.5-flash
   - deepseek-v3
@@ -1378,7 +1378,7 @@ models:
   deprecated: false
   fallbacks:
   - gpt-4.1
-  - claude-opus-4.8
+  - claude-opus-4-8
   last_price_check: '2026-06-27'
   last_health_check: null
   released_at: '2026-05-15'
@@ -1402,7 +1402,7 @@ models:
   deprecated: false
   fallbacks:
   - gpt-5.5
-  - claude-opus-4.8
+  - claude-opus-4-8
   last_price_check: '2026-06-27'
   last_health_check: null
   released_at: '2026-05-15'
@@ -1421,15 +1421,15 @@ models:
   min_complexity: moderate
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gpt-5-codex
   - gpt-4.1
   last_price_check: '2026-06-27'
   last_health_check: null
   released_at: '2026-04-10'
-- model_id: claude-opus-4.8
+- model_id: claude-opus-4-8
   vendor: anthropic
   tier: 1
   max_context: 1000000
@@ -1478,7 +1478,7 @@ models:
   enabled: true
   deprecated: false
   fallbacks:
-  - claude-opus-4.8
+  - claude-opus-4-8
   - claude-opus-4-7
   last_price_check: '2026-07-06'
   last_health_check: null
@@ -1500,8 +1500,8 @@ models:
   min_complexity: simple
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gemini-3.1-flash
   - gemini-2.5-flash
@@ -1571,8 +1571,8 @@ models:
   min_complexity: simple
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - deepseek-v4
   last_price_check: '2026-06-27'
@@ -1596,7 +1596,7 @@ models:
   max_complexity: complex
   is_local: false
   enabled: true
-  deprecated: false
+  deprecated: true
   fallbacks:
   - mistral-large-3
   - mistral-medium
@@ -1620,7 +1620,7 @@ models:
   max_complexity: complex
   is_local: false
   enabled: true
-  deprecated: false
+  deprecated: true
   fallbacks:
   - kimi-k2.5
   last_price_check: '2026-06-27'
@@ -1628,6 +1628,7 @@ models:
   released_at: '2026-05-10'
 - model_id: qwen3.7-max
   vendor: qwen
+  route_id: qwen/qwen3.7-max
   tier: 2
   max_context: 1000000
   input_price: 0.00125
@@ -1940,8 +1941,8 @@ models:
   vendor: mistral
   tier: 2
   max_context: 262000
-  input_price: 0.00136
-  output_price: 0.00418
+  input_price: 0.0007
+  output_price: 0.0021
   tokenizer: sentencepiece
   latency_p50_ms: 1100
   capabilities:
@@ -1958,7 +1959,7 @@ models:
   fallbacks:
   - mistral-medium-3-5
   - mistral-large-3
-  last_price_check: '2026-11-15'
+  last_price_check: '2026-12-31'
   last_health_check: null
   released_at: '2026-10-06'
 - model_id: gemini-3.8-flash
@@ -2003,8 +2004,8 @@ models:
   min_complexity: moderate
   max_complexity: critical
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - gemini-3.1-pro
   - gemini-3.5-flash
@@ -2103,8 +2104,8 @@ models:
   min_complexity: moderate
   max_complexity: complex
   is_local: false
-  enabled: true
-  deprecated: false
+  enabled: false
+  deprecated: true
   fallbacks:
   - grok-4.7
   - grok-4.5
@@ -2170,6 +2171,7 @@ models:
 # ─────────────────────────────────────────────────────────────────────────────
 - model_id: minimax-m4
   vendor: minimax
+  route_id: minimax/minimax-m4
   tier: 2
   max_context: 1000000
   input_price: 0.0008
@@ -2194,3 +2196,434 @@ models:
   released_at: '2026-12-03'
   last_price_check: '2026-12-06'
   last_health_check: null
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2026-12-31 refresh — current line-ups of the other vendors. Prices, context
+# windows and long-prompt rates were read from each vendor's own documentation,
+# USD per 1K tokens (= $/1M ÷ 1000). Tier and complexity range are our judgement.
+# Entries with a route_id have no native adapter and stay off until OpenRouter
+# routing is enabled. mistral-5-* are in public preview.
+# ─────────────────────────────────────────────────────────────────────────────
+- model_id: gpt-6.3-astra
+  vendor: openai
+  tier: 1
+  max_context: 1050000
+  input_price: 0.008
+  output_price: 0.04
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.016
+  long_prompt_output_price: 0.06
+  tokenizer: tiktoken_o200k
+  latency_p50_ms: 1800
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: complex
+  max_complexity: critical
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gpt-6.2-astra
+  - claude-opus-5-6
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-12-11'
+- model_id: gpt-6.2-astra
+  vendor: openai
+  tier: 1
+  max_context: 1050000
+  input_price: 0.008
+  output_price: 0.04
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.016
+  long_prompt_output_price: 0.06
+  tokenizer: tiktoken_o200k
+  latency_p50_ms: 1800
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: complex
+  max_complexity: critical
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gpt-6.2-sol
+  - claude-opus-5-6
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-11-17'
+- model_id: gpt-6.2-sol
+  vendor: openai
+  tier: 2
+  max_context: 1050000
+  input_price: 0.002
+  output_price: 0.01
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.004
+  long_prompt_output_price: 0.015
+  tokenizer: tiktoken_o200k
+  latency_p50_ms: 1400
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: moderate
+  max_complexity: critical
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gpt-6.1-terra
+  - claude-sonnet-5-6
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-11-17'
+- model_id: gpt-6.1-terra
+  vendor: openai
+  tier: 2
+  max_context: 1050000
+  input_price: 0.001
+  output_price: 0.005
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.002
+  long_prompt_output_price: 0.0075
+  tokenizer: tiktoken_o200k
+  latency_p50_ms: 1200
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: simple
+  max_complexity: complex
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gpt-6-luna
+  - claude-haiku-5-5
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-10-26'
+- model_id: gpt-6-luna
+  vendor: openai
+  tier: 3
+  max_context: 1050000
+  input_price: 0.0001
+  output_price: 0.0005
+  long_prompt_threshold: 272000
+  long_prompt_input_price: 0.0002
+  long_prompt_output_price: 0.00075
+  tokenizer: tiktoken_o200k
+  latency_p50_ms: 800
+  capabilities:
+  - chat
+  - code
+  - extraction
+  - classification
+  - summarization
+  - multimodal
+  - long_context
+  min_complexity: simple
+  max_complexity: moderate
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - claude-haiku-5-5
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-09-22'
+- model_id: gemini-helium
+  vendor: google
+  tier: 2
+  max_context: 1048576
+  input_price: 0.0015
+  output_price: 0.0075
+  tokenizer: google
+  latency_p50_ms: 1200
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: moderate
+  max_complexity: complex
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gemini-4-hydrogen
+  - gemini-3.8-flash
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-12-18'
+- model_id: gemini-4-hydrogen
+  vendor: google
+  tier: 2
+  max_context: 1048576
+  input_price: 0.0015
+  output_price: 0.0075
+  tokenizer: google
+  latency_p50_ms: 1200
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: moderate
+  max_complexity: complex
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gemini-3.8-flash
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-11-12'
+- model_id: gemini-3.5-flash-lite
+  vendor: google
+  tier: 3
+  max_context: 1048576
+  input_price: 0.0003
+  output_price: 0.0025
+  tokenizer: google
+  latency_p50_ms: 700
+  capabilities:
+  - chat
+  - code
+  - extraction
+  - classification
+  - summarization
+  - multimodal
+  - long_context
+  min_complexity: simple
+  max_complexity: moderate
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gpt-6-luna
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-07-21'
+- model_id: mistral-5-flash
+  vendor: mistral
+  tier: 3
+  max_context: 1000000
+  input_price: 0.00021
+  output_price: 0.0006
+  tokenizer: sentencepiece
+  latency_p50_ms: 900
+  capabilities:
+  - chat
+  - code
+  - agents
+  - long_context
+  min_complexity: simple
+  max_complexity: moderate
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - mistral-small
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-12-17'
+- model_id: mistral-5-nano
+  vendor: mistral
+  tier: 3
+  max_context: 1000000
+  input_price: 0.000105
+  output_price: 0.0003
+  tokenizer: sentencepiece
+  latency_p50_ms: 600
+  capabilities:
+  - chat
+  - extraction
+  - classification
+  - summarization
+  - long_context
+  min_complexity: simple
+  max_complexity: moderate
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - mistral-small
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-12-17'
+- model_id: kimi-k3.1-pro
+  vendor: moonshot
+  tier: 1
+  max_context: 1048576
+  input_price: 0.002
+  output_price: 0.01
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 2000
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: complex
+  max_complexity: critical
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - kimi-k3
+  - deepseek-v4-pro
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-10-24'
+- model_id: kimi-k3
+  vendor: moonshot
+  tier: 1
+  max_context: 1048576
+  input_price: 0.003
+  output_price: 0.015
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 2000
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: complex
+  max_complexity: critical
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - kimi-k3.1-pro
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-07-16'
+- model_id: kimi-k3.2-flash
+  vendor: moonshot
+  tier: 3
+  max_context: 1048576
+  input_price: 0.0003
+  output_price: 0.0012
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 900
+  capabilities:
+  - chat
+  - code
+  - extraction
+  - classification
+  - summarization
+  - multimodal
+  - long_context
+  min_complexity: simple
+  max_complexity: moderate
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - kimi-k3.1-pro
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-12-22'
+- model_id: qwen4-max
+  vendor: qwen
+  route_id: qwen/qwen4-max
+  tier: 1
+  max_context: 1000000
+  input_price: 0.0015
+  output_price: 0.0045
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 1900
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: complex
+  max_complexity: critical
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - kimi-k3.1-pro
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-11-16'
+- model_id: glm-5.4
+  vendor: zhipu
+  route_id: z-ai/glm-5.4
+  tier: 1
+  max_context: 1000000
+  input_price: 0.0014
+  output_price: 0.0044
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 1900
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: complex
+  max_complexity: critical
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - kimi-k3.1-pro
+  last_price_check: '2026-12-31'
+  last_health_check: null
+- model_id: muse-spark-1.3
+  vendor: meta
+  route_id: meta/muse-spark-1.3
+  tier: 2
+  max_context: 1048576
+  input_price: 0.00125
+  output_price: 0.00425
+  tokenizer: tiktoken_cl100k
+  latency_p50_ms: 1500
+  capabilities:
+  - chat
+  - code
+  - reasoning
+  - agents
+  - multimodal
+  - long_context
+  min_complexity: moderate
+  max_complexity: complex
+  is_local: false
+  enabled: true
+  deprecated: false
+  fallbacks:
+  - gpt-6.1-terra
+  last_price_check: '2026-12-31'
+  last_health_check: null
+  released_at: '2026-09-02'

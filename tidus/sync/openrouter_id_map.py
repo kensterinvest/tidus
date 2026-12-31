@@ -27,15 +27,8 @@ from __future__ import annotations
 # canonical id, add the exact OpenRouter id (left) → Tidus id (right). Verify
 # both ids actually exist in their respective catalogs first.
 OPENROUTER_TO_TIDUS: dict[str, str] = {
-    # Anthropic — OpenRouter uses dot-versioned names (claude-opus-4.6);
-    # Tidus's canonical form uses dashes (claude-opus-4-6) matching the
-    # Anthropic API's model_id format. Mapping is REQUIRED for routing —
-    # without it, the discovery source produces dot-versioned duplicates
-    # of hand-curated entries that 404 if selected.
-    "anthropic/claude-opus-4.7":     "claude-opus-4-7",
-    "anthropic/claude-opus-4.6":     "claude-opus-4-6",
-    "anthropic/claude-sonnet-4.6":   "claude-sonnet-4-6",
-    "anthropic/claude-haiku-4.5":    "claude-haiku-4-5",
+    # Anthropic is not listed here: canonical_from_openrouter() converts every
+    # `anthropic/` id by rule, so a new release needs no entry.
     # OpenAI — codex variants
     "openai/gpt-5-codex":            "gpt-5-codex",
     "openai/codex-mini":             "codex-mini-latest",
@@ -45,6 +38,7 @@ OPENROUTER_TO_TIDUS: dict[str, str] = {
     "deepseek/deepseek-chat":        "deepseek-v3",
     "deepseek/deepseek-v3":          "deepseek-v3",
     "deepseek/deepseek-v4":          "deepseek-v4",
+    "deepseek/deepseek-v4.1-flash":  "deepseek-v4-1-flash",
     # xAI
     "x-ai/grok-4":                   "grok-4",
     "x-ai/grok-3":                   "grok-3",
@@ -53,6 +47,7 @@ OPENROUTER_TO_TIDUS: dict[str, str] = {
     "moonshotai/kimi-k2.5":          "kimi-k2.5",
     # Mistral
     "mistralai/mistral-large":       "mistral-large-3",
+    "mistralai/mistral-large-4-0":   "mistral-large-4",
     "mistralai/mistral-medium":      "mistral-medium",
     "mistralai/mistral-small":       "mistral-small",
     "mistralai/mistral-nemo":        "mistral-nemo",
@@ -69,6 +64,21 @@ def strip_variant(or_id: str) -> str:
     return or_id.split(":", 1)[0]
 
 
+def base_listings_first(items: list[dict]) -> list[dict]:
+    """Order OpenRouter rows so plain ids come before their `:variant` rows.
+
+    Both sources keep the first row they see per canonical id. `:batch` and
+    `:tee` rows carry a different price for the same model, so the standard row
+    must win whatever order the API returns.
+    """
+    return sorted(items, key=lambda item: ":" in str(item.get("id") or ""))
+
+
+def is_repriced_variant(or_id: str) -> bool:
+    """True for rows whose price is not the model's standard price."""
+    return or_id.endswith((":batch", ":tee"))
+
+
 def canonical_from_openrouter(or_id: str) -> str | None:
     """Return the Tidus canonical id for an OpenRouter id, or None if
     the model can't be canonicalized (no slash, empty).
@@ -76,7 +86,9 @@ def canonical_from_openrouter(or_id: str) -> str | None:
     Resolution order:
       1. Strip OpenRouter variant suffix (`:free`, `:nitro`, ...).
       2. Exact match in OPENROUTER_TO_TIDUS → use mapped value.
-      3. Drop the `vendor/` prefix and use what's left.
+      3. Anthropic: drop the prefix and write versions with dashes, which is
+         the only form api.anthropic.com accepts.
+      4. Drop the `vendor/` prefix and use what's left.
 
     Returning None — rather than guessing — is intentional. Adding a
     new model to the routing catalog needs `config/models.yaml` + an
@@ -87,5 +99,7 @@ def canonical_from_openrouter(or_id: str) -> str | None:
         return OPENROUTER_TO_TIDUS[base]
     if "/" not in base:
         return None
-    _, suffix = base.split("/", 1)
+    vendor, suffix = base.split("/", 1)
+    if vendor == "anthropic":
+        suffix = suffix.replace(".", "-")
     return suffix or None

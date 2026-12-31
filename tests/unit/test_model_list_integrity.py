@@ -1,0 +1,132 @@
+"""Checks on the shipped model list and on how OpenRouter rows become entries.
+
+These load the real config files, so a sync or a hand edit that adds the same
+model twice, or an enabled model nothing can call, fails CI.
+"""
+
+from __future__ import annotations
+
+import re
+from collections import defaultdict
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+import pytest
+import yaml
+
+from tidus.adapters.adapter_factory import list_adapters
+from tidus.sync.auto_promote import _KNOWN_VENDORS, _NATIVE_VENDORS, AutoPromoter
+from tidus.sync.discovery.base import DiscoveredModel
+from tidus.sync.openrouter_id_map import (
+    base_listings_first,
+    canonical_from_openrouter,
+    is_repriced_variant,
+)
+from tidus.sync.retired_models import is_unavailable
+
+_CONFIG = Path(__file__).resolve().parents[2] / "config"
+
+
+def _load(name: str) -> list[dict]:
+    return yaml.safe_load((_CONFIG / name).read_text(encoding="utf-8"))["models"]
+
+
+def _all_models() -> list[dict]:
+    return _load("models.yaml") + _load("models.auto.yaml")
+
+
+def test_no_model_is_listed_twice_under_different_spellings():
+    seen: dict[str, list[str]] = defaultdict(list)
+    for m in _all_models():
+        seen[re.sub(r"[^a-z0-9]", "", m["model_id"].lower())].append(m["model_id"])
+    assert {k: v for k, v in seen.items() if len(v) > 1} == {}
+
+
+def test_every_enabled_model_can_be_dispatched():
+    """An enabled entry needs a native adapter or an OpenRouter route."""
+    adapters = set(list_adapters())
+    stranded = [
+        m["model_id"]
+        for m in _all_models()
+        if m.get("enabled", True) and not m.get("route_id") and m["vendor"] not in adapters
+    ]
+    assert stranded == []
+
+
+def test_native_vendors_all_have_an_adapter():
+    assert set(list_adapters()) >= _NATIVE_VENDORS
+
+
+def test_anthropic_ids_use_the_dash_form():
+    dotted = [m["model_id"] for m in _all_models() if m["vendor"] == "anthropic" and "." in m["model_id"]]
+    assert dotted == []
+
+
+@pytest.mark.parametrize(
+    ("or_id", "expected"),
+    [
+        ("anthropic/claude-opus-5.6", "claude-opus-5-6"),
+        ("anthropic/claude-haiku-9.1:batch", "claude-haiku-9-1"),
+        ("openai/gpt-6.2-sol", "gpt-6.2-sol"),
+    ],
+)
+def test_only_anthropic_versions_are_rewritten(or_id, expected):
+    assert canonical_from_openrouter(or_id) == expected
+
+
+def test_standard_listing_wins_over_a_cheaper_variant():
+    rows = [{"id": "x/m:batch"}, {"id": "x/m"}, {"id": "x/m:tee"}]
+    assert base_listings_first(rows)[0]["id"] == "x/m"
+    assert is_repriced_variant("x/m:batch") and not is_repriced_variant("x/m")
+
+
+def _disc(vendor_id: str, vendor: str) -> DiscoveredModel:
+    return DiscoveredModel(
+        model_id=canonical_from_openrouter(vendor_id),
+        vendor_id=vendor_id,
+        vendor=vendor,
+        display_name=vendor_id,
+        source_name="openrouter-discovery",
+        retrieved_at=datetime.now(UTC),
+        raw_metadata={
+            "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+            "context_length": 100000,
+        },
+    )
+
+
+@pytest.mark.parametrize("vendor", sorted(_KNOWN_VENDORS - _NATIVE_VENDORS))
+async def test_vendors_without_an_adapter_get_an_openrouter_route(tmp_path, vendor):
+    result = await AutoPromoter(auto_yaml_path=tmp_path / "a.yaml").run(
+        discovered=[_disc(f"{vendor}/some-model", vendor)], hand_curated_ids=set()
+    )
+    assert [m.route_id for m in result.promoted] == [f"{vendor}/some-model"]
+
+
+@pytest.mark.parametrize(
+    ("vendor_id", "vendor"),
+    [
+        ("thinkingmachines/inkling-small:batch", "thinkingmachines"),
+        ("z-ai/glm-5:tee", "zhipu"),
+    ],
+)
+async def test_repriced_variants_are_not_promoted(tmp_path, vendor_id, vendor):
+    result = await AutoPromoter(auto_yaml_path=tmp_path / "a.yaml").run(
+        discovered=[_disc(vendor_id, vendor)], hand_curated_ids=set()
+    )
+    assert result.promoted == []
+    assert result.skipped_variant == 1
+
+
+@pytest.mark.parametrize("vendor_id", ["anthropic/claude-mythos-5.2", "openai/gpt-5-mini"])
+async def test_models_the_vendor_does_not_offer_are_not_promoted(tmp_path, vendor_id):
+    result = await AutoPromoter(auto_yaml_path=tmp_path / "a.yaml").run(
+        discovered=[_disc(vendor_id, vendor_id.split("/")[0])], hand_curated_ids=set()
+    )
+    assert result.promoted == []
+    assert result.skipped_unavailable == 1
+
+
+def test_announced_shutdown_takes_effect_on_its_date():
+    assert not is_unavailable("openai/gpt-4o", date(2027, 1, 13))
+    assert is_unavailable("openai/gpt-4o:batch", date(2027, 1, 14))

@@ -228,6 +228,21 @@ def test_two_source_large_disagreement_flagged_and_confidence_penalised():
     assert result.quotes["gpt-4o"].source_confidence == pytest.approx(0.55)  # 0.85 − 0.30
 
 
+def test_large_disagreement_keeps_the_vendor_verified_price():
+    vendor = make_quote(input_price=2.0, source_name="hardcoded", source_confidence=0.7)
+    broker = make_quote(input_price=0.3, source_name="openrouter", source_confidence=0.75)
+    result = PriceConsensus().resolve([vendor, broker])
+    assert result.quotes["gpt-4o"].input_price == 2.0
+    assert result.quotes["gpt-4o"].source_confidence == pytest.approx(0.4)
+
+
+def test_ordinary_price_move_still_follows_the_live_source():
+    vendor = make_quote(input_price=2.0, source_name="hardcoded", source_confidence=0.7)
+    broker = make_quote(input_price=1.5, source_name="openrouter", source_confidence=0.75)
+    result = PriceConsensus().resolve([vendor, broker])
+    assert result.quotes["gpt-4o"].input_price == 1.5
+
+
 def test_two_source_small_spread_not_flagged():
     a = make_quote(input_price=5.0, source_name="a", source_confidence=0.7)
     b = make_quote(input_price=5.2, source_name="b", source_confidence=0.85)  # 4% spread

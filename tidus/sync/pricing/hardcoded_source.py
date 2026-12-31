@@ -56,7 +56,7 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "gemini-2.0-flash":          {"input": 0.0001,    "output": 0.0004},   # $0.10/$0.40 per 1M
 
     # ── Mistral ───────────────────────────────────────────────────────────────
-    "mistral-large-4":           {"input": 0.0007,    "output": 0.0021},   # $0.70/$2.10 per 1M (price cut Oct-29, GA)
+    "mistral-large-4":           {"input": 0.0007,    "output": 0.0021},   # $0.70/$2.10 per 1M
     "mistral-large-3":           {"input": 0.0005,    "output": 0.0015},   # $0.50/$1.50 per 1M (675B Dec-25 price cut)
     "mistral-medium":            {"input": 0.0004,    "output": 0.002},    # $0.40/$2 per 1M
     "mistral-small":             {"input": 0.0001,    "output": 0.0003},   # $0.10/$0.30 per 1M
@@ -112,7 +112,24 @@ _KNOWN_PRICES: dict[str, dict[str, float]] = {
     "gpt-5.5":                   {"input": 0.005,     "output": 0.03},     # $5/$30 per 1M
     "gpt-5.5-pro":               {"input": 0.03,      "output": 0.18},     # $30/$180 per 1M
     "gpt-5.1-codex-max":         {"input": 0.00125,   "output": 0.01},     # $1.25/$10 per 1M
-    "claude-opus-4.8":           {"input": 0.005,     "output": 0.025},    # $5/$25 per 1M
+    "claude-opus-4-8":           {"input": 0.005,     "output": 0.025},    # $5/$25 per 1M
+    # 2026-12-31 refresh, read from each vendor's own pricing page
+    "gpt-6.3-astra":            {"input": 0.008, "output": 0.04},  # $8/$40 per 1M
+    "gpt-6.2-astra":            {"input": 0.008, "output": 0.04},  # $8/$40 per 1M
+    "gpt-6.2-sol":              {"input": 0.002, "output": 0.01},  # $2/$10 per 1M
+    "gpt-6.1-terra":            {"input": 0.001, "output": 0.005},  # $1/$5 per 1M
+    "gpt-6-luna":               {"input": 0.0001, "output": 0.0005},  # $0.1/$0.5 per 1M
+    "gemini-helium":            {"input": 0.0015, "output": 0.0075},  # $1.5/$7.5 per 1M
+    "gemini-4-hydrogen":        {"input": 0.0015, "output": 0.0075},  # $1.5/$7.5 per 1M
+    "gemini-3.5-flash-lite":    {"input": 0.0003, "output": 0.0025},  # $0.3/$2.5 per 1M
+    "mistral-5-flash":          {"input": 0.00021, "output": 0.0006},  # $0.21/$0.6 per 1M
+    "mistral-5-nano":           {"input": 0.000105, "output": 0.0003},  # $0.105/$0.3 per 1M
+    "kimi-k3.1-pro":            {"input": 0.002, "output": 0.01},  # $2/$10 per 1M
+    "kimi-k3":                  {"input": 0.003, "output": 0.015},  # $3/$15 per 1M
+    "kimi-k3.2-flash":          {"input": 0.0003, "output": 0.0012},  # $0.3/$1.2 per 1M
+    "qwen4-max":                {"input": 0.0015, "output": 0.0045},  # $1.5/$4.5 per 1M
+    "glm-5.4":                  {"input": 0.0014, "output": 0.0044},  # $1.4/$4.4 per 1M
+    "muse-spark-1.3":           {"input": 0.00125, "output": 0.00425},  # $1.25/$4.25 per 1M
     "claude-fable-5":            {"input": 0.01,      "output": 0.05},     # $10/$50 per 1M
     "gemini-3.5-flash":          {"input": 0.0015,    "output": 0.009},    # $1.50/$9 per 1M
     "grok-4.3":                  {"input": 0.00125,   "output": 0.0025},   # $1.25/$2.50 per 1M

@@ -45,6 +45,28 @@ _VENDOR_NAMES: dict[str, str] = {
     "together":    "Together AI",
     "groq":        "Groq",
     "ollama":      "Local",
+    "zhipu":       "Z.ai (GLM)",
+    "meta":        "Meta",
+    "amazon":      "Amazon",
+    "nvidia":      "NVIDIA",
+    "minimax":     "MiniMax",
+    "tencent":     "Tencent",
+    "baidu":       "Baidu",
+    "bytedance":   "ByteDance",
+    "bytedance-seed": "ByteDance",
+    "stepfun":     "StepFun",
+    "xiaomi":      "Xiaomi",
+    "thinkingmachines": "Thinking Machines",
+    "sakana":      "Sakana AI",
+    "inclusionai": "inclusionAI",
+    "upstage":     "Upstage",
+    "prime-intellect": "Prime Intellect",
+    "reflection":  "Reflection AI",
+    "writer":      "Writer",
+    "ibm-granite": "IBM",
+    "liquid":      "Liquid AI",
+    "fireworks":   "Fireworks AI",
+    "rekaai":      "Reka",
 }
 
 # Static pricing legend — does not change between runs
@@ -137,7 +159,12 @@ class LandingPageUpdater:
             except Exception:
                 continue
 
-        paid_specs = [s for s in all_specs.values() if not s.is_local and s.input_price > 0]
+        # Disabled entries are kept in the registry for history (mostly models the
+        # vendor has shut down); the public table lists what can be used today.
+        paid_specs = [
+            s for s in all_specs.values()
+            if s.enabled and not s.is_local and s.input_price > 0
+        ]
         if not paid_specs:
             log.warning("landing_update_skipped", reason="no_paid_specs")
             return False

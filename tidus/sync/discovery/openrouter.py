@@ -28,7 +28,11 @@ import httpx
 import structlog
 
 from tidus.sync.discovery.base import DiscoveredModel, DiscoverySource
-from tidus.sync.openrouter_id_map import canonical_from_openrouter, strip_variant
+from tidus.sync.openrouter_id_map import (
+    base_listings_first,
+    canonical_from_openrouter,
+    strip_variant,
+)
 
 log = structlog.get_logger(__name__)
 
@@ -119,7 +123,7 @@ class OpenRouterDiscoverySource(DiscoverySource):
         out: list[DiscoveredModel] = []
         seen_canonical: set[str] = set()
 
-        for item in items:
+        for item in base_listings_first(items):
             raw_id = (item.get("id") or "").strip()
             if not raw_id or "/" not in raw_id:
                 continue

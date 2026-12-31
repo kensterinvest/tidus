@@ -152,6 +152,7 @@ async def main() -> int:
             f"unknown vendor: {ap_result.skipped_unknown_vendor}, "
             f"no price: {ap_result.skipped_no_price}, "
             f"variant: {ap_result.skipped_variant}, "
+            f"shut down or restricted: {ap_result.skipped_unavailable}, "
             f"AI-rejected: {ap_result.ai_rejected}"
         )
     else:

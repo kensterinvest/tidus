@@ -333,7 +333,7 @@ async def test_selected_model_supports_requested_domain(selector, registry):
 # ── 2026-06-27 staleness fix: hard tasks route to current flagships ────────────
 
 _FLAGSHIPS_2026 = {
-    "gpt-5.5", "gpt-5.5-pro", "gpt-5.1-codex-max", "claude-opus-4.8",
+    "gpt-5.5", "gpt-5.5-pro", "gpt-5.1-codex-max", "claude-opus-4-8",
     "claude-fable-5", "grok-4.3", "deepseek-v4-pro", "qwen3.7-max",
 }
 

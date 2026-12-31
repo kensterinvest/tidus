@@ -156,7 +156,7 @@ class TestComplexityEnforcement:
         buffer_pct = raw["cost"]["estimate_buffer_pct"]
 
         # Pull real specs from the full registry
-        complex_models = [registry.get(mid) for mid in ["o3", "deepseek-r1", "grok-3"]]
+        complex_models = [registry.get(mid) for mid in ["gpt-6.3-astra", "kimi-k3", "gpt-6.2-astra"]]
         assert all(m is not None for m in complex_models), "Complex-min models missing from registry"
 
         mini_reg = ModelRegistry(complex_models)
@@ -171,9 +171,9 @@ class TestComplexityEnforcement:
                 await sel.select(_task(Complexity.simple, Domain.chat))
 
         reasons = {r.chosen_model_id: r.rejection_reason for r in exc.value.rejections}
-        assert reasons.get("o3") == RejectionReason.complexity_mismatch
-        assert reasons.get("deepseek-r1") == RejectionReason.complexity_mismatch
-        assert reasons.get("grok-3") == RejectionReason.complexity_mismatch
+        assert reasons.get("gpt-6.3-astra") == RejectionReason.complexity_mismatch
+        assert reasons.get("kimi-k3") == RejectionReason.complexity_mismatch
+        assert reasons.get("gpt-6.2-astra") == RejectionReason.complexity_mismatch
 
     @pytest.mark.asyncio
     async def test_moderate_task_excludes_simple_only_models(self, selector, registry):

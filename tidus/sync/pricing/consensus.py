@@ -33,6 +33,9 @@ _SINGLE_SOURCE_CONFIDENCE_PENALTY = 0.2
 # ratio, and dock the winner's confidence so the distrust propagates downstream.
 _DEFAULT_TWO_SOURCE_RATIO_THRESHOLD = 2.0
 _TWO_SOURCE_DISAGREEMENT_PENALTY = 0.3
+# The hand-checked table. OpenRouter quotes the cheapest host it can route to,
+# which for a model Tidus calls directly can be far below the vendor's own price.
+_VENDOR_VERIFIED_SOURCE = "hardcoded"
 
 
 class ConsensusError(Exception):
@@ -190,6 +193,12 @@ class PriceConsensus:
                 key=lambda q: (q.source_confidence, q.effective_date, q.retrieved_at),
             )
             if model_id in flagged_disagreements:
+                # Too far apart to be a normal price move: keep the price read
+                # from the vendor until someone looks at the warning.
+                winner = next(
+                    (q for q in non_outliers if q.source_name == _VENDOR_VERIFIED_SOURCE),
+                    winner,
+                )
                 winner = self._penalise_confidence(winner, _TWO_SOURCE_DISAGREEMENT_PENALTY)
             winners[model_id] = winner
             log.debug(

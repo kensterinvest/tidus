@@ -147,11 +147,11 @@ Response:
 
 See [docs/quickstart.md](docs/quickstart.md) for the full guide including `/api/v1/complete` (route + execute).
 
-## Supported Models — 250+ models across 17 vendors
+## Supported Models — 306 models across 35 vendors
 
 **Catalog composition:**
-- **90 hand-curated, vendor-verified** entries — the routing-critical baseline, prices manually confirmed against official vendor pricing pages.
-- **170+ auto-promoted** entries — newly discovered models from OpenRouter that pass the rule-based filters (known vendor, both prices > 0, not a pre-GA variant) plus the AI verification gate (Claude confirms the model exists and the price is plausible) before entering the routing catalog. Each sync re-confirms every entry against the live OpenRouter catalog, so the auto-promoted set self-prunes when vendors retire a model. Auto-promoted entries are conservative (tier-3, capabilities derived from metadata) — they become selectable for simple/moderate tasks; high-tier routing is reserved for hand-curated entries.
+- **106 hand-curated** entries, 71 of them in use (the rest have been shut down by their vendor, or have no adapter yet) — the routing-critical baseline, prices manually confirmed against official vendor pricing pages.
+- **200 auto-promoted** entries — newly discovered models from OpenRouter that pass the rule-based filters (known vendor, both prices > 0, not a pre-GA variant) plus the AI verification gate (Claude confirms the model exists and the price is plausible) before entering the routing catalog. Each sync re-confirms every entry against the live OpenRouter catalog, so the auto-promoted set self-prunes when vendors retire a model. Auto-promoted entries are conservative (tier-3, capabilities derived from metadata) — they become selectable for simple/moderate tasks; high-tier routing is reserved for hand-curated entries.
 
 **Synced twice weekly** (Sun + Wed 02:00 UTC) via a systemd timer on the production VPS (`tidus-sync.timer`; the GitHub Actions workflow is retained as a `workflow_dispatch` emergency fallback). Live OpenRouter feed + hardcoded baseline + AI verification, all merged through MAD-based consensus before a new revision activates. Each issue is delivered by email and/or Telegram. See [docs/pricing-sync.md](docs/pricing-sync.md) for the pipeline.
 
@@ -159,22 +159,22 @@ See [docs/quickstart.md](docs/quickstart.md) for the full guide including `/api/
 
 | Family | Models | Tier | Adapter |
 |--------|--------|------|---------|
-| OpenAI GPT | GPT-5.5, GPT-5.5 Pro, o3, o4-mini, gpt-4.1, gpt-4.1-mini, gpt-4.1-nano, gpt-4o, gpt-4o-mini, gpt-oss-120b | 1–3 | ✅ Live |
-| OpenAI Codex | gpt-5.1-codex-max, gpt-5-codex, codex-mini-latest | 1–3 | ✅ Live |
-| Anthropic Claude | Fable 5.2, Opus 4.8, Fable 5, Opus 4.7, Opus 4.6, Sonnet 4.6, Haiku 4.5 | 1–3 | ✅ Live |
-| Google Gemini | 4 Neon, 4 Carbon, 4 Argon, 3.6 Flash, 3.5 Flash, 3.1 Pro, 3.1 Flash, 2.5 Pro, 2.5 Flash, 2.0 Flash | 1–3 | ✅ Live |
-| Mistral | Large 4, Medium 3.5, Large 3, Medium, Small, Nemo, Codestral, Devstral, Devstral Small | 2–3 | ✅ Live |
-| DeepSeek | V4 Pro, V4 Flash, R1, V3, V4 | 1–3 | ✅ Live |
-| xAI | Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok 4, Grok 3, Grok 3 Fast | 1–2 | ✅ Live |
-| Kimi | K2.6, K2.5 | 2 | ✅ Live |
+| OpenAI GPT | GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-5.5, GPT-5.5 Pro, gpt-oss-120b; until 14 Jan 2027: gpt-4.1, gpt-4.1-mini, gpt-4o, gpt-4o-mini | 1–3 | ✅ Live |
+| Anthropic Claude | Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5, Haiku 4.5 | 1–3 | ✅ Live |
+| Google Gemini | 4 Carbon, 4 Neon, Helium, 4 Hydrogen, 3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Pro, 3.1 Flash | 1–3 | ✅ Live |
+| Mistral | Large 4, Medium 3.5, Large 3, Medium, Small, 5 Flash (preview), 5 Nano (preview) | 2–3 | ✅ Live |
+| DeepSeek | V4 Pro, V4.1 Flash, V4 | 2–3 | ✅ Live |
+| xAI | Grok 4.7, Grok 4.6, Grok 4.5, Grok 4.3, Grok 3 Fast | 1–2 | ✅ Live |
+| Kimi | K3.1 Pro, K3, K3.2 Flash, K2.6 (being retired) | 1–3 | ✅ Live |
 | Local (Ollama) | Llama 4 Maverick, Llama 4 Scout, Mistral Small, Phi-4, Gemma 3, DeepSeek Coder V2, Qwen 2.5, Qwen 2.5 Coder, Falcon 11B | 4 | ✅ Live |
 | Cohere | Command R, Command R+ | 2–3 | 🔧 In progress |
 | Groq | Llama 4 Maverick, DeepSeek R1 | 3–1 | 🔧 In progress |
-| Qwen / Alibaba | Qwen3.7 Max, Qwen Max, Qwen Plus, Qwen Flash | 1–3 | 🔧 In progress |
+| Qwen / Alibaba | Qwen4 Max, Qwen3.7 Max | 1–2 | 🌙 Off until OpenRouter routing is enabled |
 | Perplexity | Sonar Pro, Sonar | 1–3 | 🔧 In progress |
 | Together AI | Llama 4 Maverick | 3 | 🔧 In progress |
-| MiniMax | M4 | 2 | 🔧 In progress |
-| Zhipu / GLM | GLM-5.2, GLM-5.1, GLM-5, GLM-4.7 (catalog-visible, OpenRouter-served, routing dark) | 3 | 🌙 Dark |
+| MiniMax | M4 | 2 | 🌙 Off until OpenRouter routing is enabled |
+| Z.ai / GLM | GLM-5.4 | 1 | 🌙 Off until OpenRouter routing is enabled |
+| Meta | Muse Spark 1.3 | 2 | 🌙 Off until OpenRouter routing is enabled |
 
 ## Free and Open Source — for Every Organisation
 
